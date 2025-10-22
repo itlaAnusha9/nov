@@ -574,15 +574,16 @@ function Signup() {
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
-    userName: "", // Added userName
+    userName: "",
     phone: "",
     email: "",
     role: "student",
-    parentEmail: "", // Added parentEmail
+    parentEmail: "",
     password: "",
     confirmPassword: "",
   });
-localStorage.setItem("userRole", form.role);
+
+  localStorage.setItem("userRole", form.role);
 
   const [errors, setErrors] = useState({});
   const [showPassword, setShowPassword] = useState(false);
@@ -624,7 +625,7 @@ localStorage.setItem("userRole", form.role);
       newErrors.lastName = "Last name should contain only letters and spaces";
     }
 
-    if (!form.userName.trim()) { // Validate userName
+    if (!form.userName.trim()) {
       newErrors.userName = "User name is required";
     }
 
@@ -640,7 +641,8 @@ localStorage.setItem("userRole", form.role);
       newErrors.email = "Please enter a valid email address";
     }
 
-    if (form.role === "student" && !form.parentEmail.trim()) { // Validate parentEmail for students
+    // ✅ Parent email only required for students
+    if (form.role === "student" && !form.parentEmail.trim()) {
       newErrors.parentEmail = "Parent's email is required for students";
     } else if (form.role === "student" && !emailRegex.test(form.parentEmail)) {
       newErrors.parentEmail = "Please enter a valid parent's email address";
@@ -662,33 +664,33 @@ localStorage.setItem("userRole", form.role);
     return Object.keys(newErrors).length === 0;
   };
 
-// In your Signup component, update the handleSubmit function
-const handleSubmit = (e) => {
-  e.preventDefault();
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-  if (validateForm()) {
-    // Save user data to localStorage
-    const userDataToStore = {
-      firstName: form.firstName,
-      lastName: form.lastName,
-      userName: form.userName,
-      phone: form.phone,
-      email: form.email,
-      role: form.role,
-      parentEmail: form.parentEmail,
-      // Add any other fields you want to store
-    };
- if (form.role === "student") {
-  localStorage.setItem("studentData", JSON.stringify(userDataToStore));
-} else if (form.role === "parent") {
-  localStorage.setItem("parentData", JSON.stringify(userDataToStore));
-}
+    if (validateForm()) {
+      const userDataToStore = {
+        firstName: form.firstName,
+        lastName: form.lastName,
+        userName: form.userName,
+        phone: form.phone,
+        email: form.email,
+        role: form.role,
+        parentEmail: form.parentEmail,
+      };
 
-    
-    toast.success("Account created successfully!");
-    setTimeout(() => navigate("/login"), 1500);
-  }
-};
+      // ✅ Save based on role
+      if (form.role === "student") {
+        localStorage.setItem("studentData", JSON.stringify(userDataToStore));
+      } else if (form.role === "parent") {
+        localStorage.setItem("parentData", JSON.stringify(userDataToStore));
+      } else if (form.role === "teacher") {
+        localStorage.setItem("teacherData", JSON.stringify(userDataToStore));
+      }
+
+      toast.success(`${form.role} account created successfully!`);
+      setTimeout(() => navigate("/login"), 1500);
+    }
+  };
 
   return (
     <div
@@ -703,7 +705,7 @@ const handleSubmit = (e) => {
         padding: "20px",
       }}
     >
-      {/* Floating background circles */}
+      {/* Floating circles background */}
       <svg
         style={{
           position: "absolute",
@@ -729,19 +731,18 @@ const handleSubmit = (e) => {
         ))}
       </svg>
 
-      {/* Back Arrow */}
+      {/* Back to Login */}
       <motion.div
         onClick={() => navigate("/login")}
         style={{
           position: "absolute",
           top: "20px",
           left: "20px",
-          zIndex: 10,
+          color: "white",
+          fontWeight: "bold",
           cursor: "pointer",
           display: "flex",
           alignItems: "center",
-          color: "white",
-          fontWeight: "bold",
         }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
@@ -764,6 +765,7 @@ const handleSubmit = (e) => {
         Back to Login
       </motion.div>
 
+      {/* Signup Card */}
       <motion.div
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -776,7 +778,6 @@ const handleSubmit = (e) => {
           borderRadius: "12px",
           boxShadow: "0 5px 25px rgba(0,0,0,0.2)",
           zIndex: 1,
-          position: "relative",
         }}
       >
         <h4
@@ -790,12 +791,11 @@ const handleSubmit = (e) => {
         </h4>
 
         <form onSubmit={handleSubmit}>
-          {/* First + Last Name */}
+          {/* First and Last Name */}
           <div style={{ display: "flex", gap: "10px", marginBottom: "15px" }}>
             <div style={{ flex: 1 }}>
-              <label htmlFor="firstName">First Name</label>
+              <label>First Name</label>
               <motion.input
-                id="firstName"
                 type="text"
                 name="firstName"
                 value={form.firstName}
@@ -808,7 +808,6 @@ const handleSubmit = (e) => {
                   border: errors.firstName
                     ? "1px solid #ff4d4f"
                     : "1px solid #2D5D7B",
-                  marginTop: "5px",
                 }}
                 whileFocus={{ scale: 1.02, borderColor: "#A62D69" }}
               />
@@ -819,9 +818,8 @@ const handleSubmit = (e) => {
               )}
             </div>
             <div style={{ flex: 1 }}>
-              <label htmlFor="lastName">Last Name</label>
+              <label>Last Name</label>
               <motion.input
-                id="lastName"
                 type="text"
                 name="lastName"
                 value={form.lastName}
@@ -834,7 +832,6 @@ const handleSubmit = (e) => {
                   border: errors.lastName
                     ? "1px solid #ff4d4f"
                     : "1px solid #2D5D7B",
-                  marginTop: "5px",
                 }}
                 whileFocus={{ scale: 1.02, borderColor: "#A62D69" }}
               />
@@ -846,58 +843,25 @@ const handleSubmit = (e) => {
             </div>
           </div>
 
-          {/* User Name
-          <label htmlFor="userName">User Name</label>
-          <motion.input
-            id="userName"
-            type="text"
-            name="userName"
-            value={form.userName}
-            onChange={handleChange}
-            placeholder="Enter User Name"
-            style={{
-              width: "100%",
-              padding: "10px",
-              borderRadius: "8px",
-              border: errors.userName
-                ? "1px solid #ff4d4f"
-                : "1px solid #2D5D7B",
-              marginTop: "5px",
-              marginBottom: errors.userName ? "5px" : "15px",
-            }}
-            whileFocus={{ scale: 1.02, borderColor: "#A62D69" }}
-          />
-          {errors.userName && (
-            <p style={{ color: "#ff4d4f", fontSize: "12px" }}>{errors.userName}</p>
-          )} */}
-
           {/* Phone */}
-          <label htmlFor="phone">Phone Number</label>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              marginBottom: errors.phone ? "5px" : "15px",
-            }}
-          >
+          <label>Phone Number</label>
+          <div style={{ display: "flex", marginBottom: "15px" }}>
             <span
               style={{
-                padding: "10px",
                 background: "#f0f0f0",
+                padding: "10px",
                 border: "1px solid #2D5D7B",
                 borderRadius: "8px 0 0 8px",
-                color: "#555",
               }}
             >
               +91
             </span>
             <motion.input
-              id="phone"
               type="tel"
               name="phone"
               value={form.phone}
               onChange={handleChange}
-              placeholder="Enter Phone Number"
+              placeholder="Enter Phone"
               style={{
                 flex: 1,
                 padding: "10px",
@@ -905,7 +869,6 @@ const handleSubmit = (e) => {
                 border: errors.phone
                   ? "1px solid #ff4d4f"
                   : "1px solid #2D5D7B",
-                borderLeft: "none",
               }}
               whileFocus={{ scale: 1.02, borderColor: "#A62D69" }}
             />
@@ -915,9 +878,8 @@ const handleSubmit = (e) => {
           )}
 
           {/* Email */}
-          <label htmlFor="email">Email</label>
+          <label>Email</label>
           <motion.input
-            id="email"
             type="email"
             name="email"
             value={form.email}
@@ -930,8 +892,7 @@ const handleSubmit = (e) => {
               border: errors.email
                 ? "1px solid #ff4d4f"
                 : "1px solid #2D5D7B",
-              marginTop: "5px",
-              marginBottom: errors.email ? "5px" : "15px",
+              marginBottom: "15px",
             }}
             whileFocus={{ scale: 1.02, borderColor: "#A62D69" }}
           />
@@ -940,9 +901,8 @@ const handleSubmit = (e) => {
           )}
 
           {/* Role */}
-          <label htmlFor="role">Role</label>
+          <label>Role</label>
           <motion.select
-            id="role"
             name="role"
             value={form.role}
             onChange={handleChange}
@@ -951,21 +911,19 @@ const handleSubmit = (e) => {
               padding: "10px",
               borderRadius: "8px",
               border: "1px solid #2D5D7B",
-              marginTop: "5px",
               marginBottom: "15px",
             }}
-            whileFocus={{ scale: 1.02, borderColor: "#A62D69" }}
           >
             <option value="student">Student</option>
             <option value="parent">Parent</option>
+            <option value="teacher">Teacher</option>
           </motion.select>
 
-          {/* Parent Email for Students */}
+          {/* Parent Email - only for student */}
           {form.role === "student" && (
             <>
-              <label htmlFor="parentEmail">Parent's Email</label>
+              <label>Parent's Email</label>
               <motion.input
-                id="parentEmail"
                 type="email"
                 name="parentEmail"
                 value={form.parentEmail}
@@ -978,10 +936,8 @@ const handleSubmit = (e) => {
                   border: errors.parentEmail
                     ? "1px solid #ff4d4f"
                     : "1px solid #2D5D7B",
-                  marginTop: "5px",
-                  marginBottom: errors.parentEmail ? "5px" : "15px",
+                  marginBottom: "15px",
                 }}
-                whileFocus={{ scale: 1.02, borderColor: "#A62D69" }}
               />
               {errors.parentEmail && (
                 <p style={{ color: "#ff4d4f", fontSize: "12px" }}>
@@ -991,10 +947,9 @@ const handleSubmit = (e) => {
             </>
           )}
 
-                    {/* User Name */}
-          <label htmlFor="userName">User Name</label>
+          {/* User Name */}
+          <label>User Name</label>
           <motion.input
-            id="userName"
             type="text"
             name="userName"
             value={form.userName}
@@ -1007,106 +962,57 @@ const handleSubmit = (e) => {
               border: errors.userName
                 ? "1px solid #ff4d4f"
                 : "1px solid #2D5D7B",
-              marginTop: "5px",
-              marginBottom: errors.userName ? "5px" : "15px",
+              marginBottom: "15px",
             }}
-            whileFocus={{ scale: 1.02, borderColor: "#A62D69" }}
           />
           {errors.userName && (
             <p style={{ color: "#ff4d4f", fontSize: "12px" }}>{errors.userName}</p>
           )}
+
           {/* Password */}
-          <label htmlFor="password">Password</label>
-          <div style={{ position: "relative", marginBottom: errors.password ? "5px" : "10px" }}>
-            <motion.input
-              id="password"
-              type={showPassword ? "text" : "password"}
-              name="password"
-              value={form.password}
-              onChange={handleChange}
-              placeholder="Create Password"
-              style={{
-                width: "100%",
-                padding: "10px 40px 10px 10px",
-                borderRadius: "8px",
-                border: errors.password
-                  ? "1px solid #ff4d4f"
-                  : "1px solid #2D5D7B",
-                marginTop: "5px",
-              }}
-              whileFocus={{ scale: 1.02, borderColor: "#A62D69" }}
-            />
-            <span
-              onClick={() => setShowPassword(!showPassword)}
-              style={{
-                position: "absolute",
-                right: "10px",
-                top: "50%",
-                transform: "translateY(-50%)",
-                cursor: "pointer",
-              }}
-            >
-              {showPassword ? (
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-5.523 0-10-7-10-7a18.166 18.166 0 015.058-5.058M9.88 9.88a3 3 0 014.243 4.243M6.1 6.1L18 18"/>
-                </svg>
-              ) : (
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                </svg>
-              )}
-            </span>
-          </div>
+          <label>Password</label>
+          <motion.input
+            type={showPassword ? "text" : "password"}
+            name="password"
+            value={form.password}
+            onChange={handleChange}
+            placeholder="Create Password"
+            style={{
+              width: "100%",
+              padding: "10px",
+              borderRadius: "8px",
+              border: errors.password
+                ? "1px solid #ff4d4f"
+                : "1px solid #2D5D7B",
+              marginBottom: "15px",
+            }}
+          />
           {errors.password && (
             <p style={{ color: "#ff4d4f", fontSize: "12px" }}>{errors.password}</p>
           )}
 
           {/* Confirm Password */}
-          <label htmlFor="confirmPassword">Confirm Password</label>
-          <div style={{ position: "relative", marginBottom: errors.confirmPassword ? "5px" : "20px" }}>
-            <motion.input
-              id="confirmPassword"
-              type={showConfirmPassword ? "text" : "password"}
-              name="confirmPassword"
-              value={form.confirmPassword}
-              onChange={handleChange}
-              placeholder="Confirm Password"
-              style={{
-                width: "100%",
-                padding: "10px 40px 10px 10px",
-                borderRadius: "8px",
-                border: errors.confirmPassword
-                  ? "1px solid #ff4d4f"
-                  : "1px solid #2D5D7B",
-                marginTop: "5px",
-              }}
-              whileFocus={{ scale: 1.02, borderColor: "#A62D69" }}
-            />
-            <span
-              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              style={{
-                position: "absolute",
-                right: "10px",
-                top: "50%",
-                transform: "translateY(-50%)",
-                cursor: "pointer",
-              }}
-            >
-              {showConfirmPassword ? (
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-5.523 0-10-7-10-7a18.166 18.166 0 015.058-5.058M9.88 9.88a3 3 0 014.243 4.243M6.1 6.1L18 18"/>
-                </svg>
-              ) : (
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                </svg>
-              )}
-            </span>
-          </div>
+          <label>Confirm Password</label>
+          <motion.input
+            type={showConfirmPassword ? "text" : "password"}
+            name="confirmPassword"
+            value={form.confirmPassword}
+            onChange={handleChange}
+            placeholder="Confirm Password"
+            style={{
+              width: "100%",
+              padding: "10px",
+              borderRadius: "8px",
+              border: errors.confirmPassword
+                ? "1px solid #ff4d4f"
+                : "1px solid #2D5D7B",
+              marginBottom: "20px",
+            }}
+          />
           {errors.confirmPassword && (
-            <p style={{ color: "#ff4d4f", fontSize: "12px" }}>{errors.confirmPassword}</p>
+            <p style={{ color: "#ff4d4f", fontSize: "12px" }}>
+              {errors.confirmPassword}
+            </p>
           )}
 
           <motion.button
@@ -1128,39 +1034,12 @@ const handleSubmit = (e) => {
           </motion.button>
         </form>
       </motion.div>
-
-      {/* Toast Container */}
       <ToastContainer position="top-center" autoClose={2000} />
     </div>
   );
 }
 
 export default Signup;
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

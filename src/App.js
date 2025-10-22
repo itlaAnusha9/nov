@@ -1,342 +1,19 @@
-////old code
-// import { Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
-// import React from 'react';
-// import { QuizProvider, useQuiz } from './modules/student/QuizContext';
-
-// // Home Modules
-// import Navbar from './modules/home/Navbar';
-// import HeroSection from './modules/home/HeroSection';
-// import Features from './modules/home/Features';
-// import Courses from './modules/home/Courses';
-// import CourseDetail from './modules/home/CourseDetails';
-// import HowItWorks from './modules/home/HowItWorks';
-// import Pricing from './modules/home/Pricing';
-// import Testimonials from './modules/home/Testimonials';
-// import AppDownload from './modules/home/AppDownload';
-// import Footer from './modules/home/Footer';
-// import FAQs from './modules/home/FAQs';
-// import Contact from './modules/home/Contact';
-// import FreeDemo from './modules/home/FreeDemo';
-// import ProfilePage from './modules/home/ProfilePage';
-// import FloatingChatBot from './modules/home/FloatingChatBot';
-// import AIDemo from './modules/home/AIDemo';
-
-// // Auth Modules
-// import Login from './modules/login/Login';
-// import Signup from './modules/login/Signup';
-// import ForgotPassword from './modules/login/ForgotPassword';
-
-// // Student Modules
-// import Navbarrr from './modules/student/Navbarrr';
-// import Home1 from './modules/student/Home1';
-// import Learn from './modules/student/Learn';
-// import LessonPage from './modules/student/LessonPage';
-// import Practice from './modules/student/Practice';
-// import Career from './modules/student/Career';
-// import Chatbox from './modules/student/Chatbox';
-// import Quizzes from './modules/student/Quizzes';
-// import Recordings from './modules/student/Recordings';
-// import QuickPractice from './modules/student/QuickPractice';
-// import MockTest from './modules/student/MockTest';
-// import UserDetailsPage from './modules/student/UserDetailsPage';
-
-// // Practice & Mock Test Modules
-// import PracticeSubjectPage from './modules/student/PracticeSubjectPage';
-// import PracticeQuestionPage from './modules/student/PracticeQuestionPage';
-// import MockTestSubjectPage from './modules/student/MockTestSubjectPage';
-// import MockTestQuestionsPage from './modules/student/MockTestQuestionsPage';
-// import MockTestSyllabus from './modules/student/MockTestSyllabus';
-
-// // Quiz Test Page
-// import QuizTestPage from './modules/student/QuizTestPage';
-
-// // Parent Modules
-// import ParentDashboard from './modules/parent/ParentDashboard';
-// import Attendance from './modules/parent/Attendance';
-// import ChildProfile from './modules/parent/ChildProfile';
-// import Fees from './modules/parent/Fees';
-// import HomeWork from './modules/parent/HomeWork';
-// import MockTestReports from './modules/parent/MockTestReports';
-// import Progress from './modules/parent/Progress';
-// import StudyPlanner from './modules/parent/StudyPlanner';
-
-// import './modules/parent/styles.css';
-
-// // Protected route wrapper
-// const ProtectedRoute = ({ children }) => {
-//   const isAuthenticated = !!localStorage.getItem('userToken');
-//   return isAuthenticated ? children : <Navigate to="/login" replace />;
-// };
-
-// // Role-based route wrapper
-// const RoleRoute = ({ children, requiredRole }) => {
-//   const userRole = localStorage.getItem('userRole');
-//   if (!userRole) return <Navigate to="/login" replace />;
-//   return userRole === requiredRole ? children : <Navigate to="/unauthorized" replace />;
-// };
-
-// function App() {
-//   const location = useLocation();
-//   const { isQuizActive } = useQuiz();
-
-//   // Paths where Navbar/Footer should be hidden
-//   const hideNavbarFooter = [
-//     '/login',
-//     '/signup',
-//     '/forgot-password',
-//     '/unauthorized',
-//     '/profile',
-//     '/user-details'
-//   ].includes(location.pathname);
-
-//   // Student routes detection
-//   const isStudentPage = [
-//     '/learn',
-//     '/practice',
-//     '/career',
-//     '/student/dashboard',
-//     '/lesson',
-//     '/practice-subject',
-//     '/mock-test',
-//     '/practice-questions',
-//     '/mock-test-questions',
-//     '/learn/quizzes',
-//     '/learn/recordings',
-//     '/quick-practice',
-//     '/quiz-test'
-//   ].some(path => location.pathname.startsWith(path));
-
-//   // Parent routes detection
-//   const isParentPage = location.pathname.startsWith('/parent');
-
-//   // Hide student navbar only on Quick Practice, Profile, and User Details pages
-//   const hideStudentNavbar = [
-//     '/quick-practice',
-//     '/profile',
-//     '/user-details'
-//   ].some(path => location.pathname.startsWith(path));
-
-//   // Mock test routes where chatbot should be hidden
-//   const isMockTestPage = [
-//     '/mock-test',
-//     '/mock-test-questions',
-//     '/quiz-test'
-//   ].some(path => location.pathname.startsWith(path));
-
-//   return (
-//     <QuizProvider>
-//       <div className="app-container">
-//         {/* Home Navbar */}
-//         {!hideNavbarFooter && !isStudentPage && !isParentPage && <Navbar />}
-
-//         {/* Student Navbar */}
-//         {isStudentPage && !hideStudentNavbar && <Navbarrr />}
-
-//         <Routes>
-//           {/* Public Routes */}
-//           <Route path="/" element={<>
-//             <HeroSection />
-//             <Features />
-//             <Courses />
-//             <HowItWorks />
-//             <Pricing />
-//             <FloatingChatBot />
-//             <Testimonials />
-//             <AppDownload />
-//           </>} />
-//           <Route path="/courses" element={<Courses />} />
-//           <Route path="/course/:id" element={<CourseDetail />} />
-//           <Route path="/how-it-works" element={<HowItWorks />} />
-//           <Route path="/pricing" element={<Pricing />} />
-//           <Route path="/testimonials" element={<Testimonials />} />
-//           <Route path="/app-download" element={<AppDownload />} />
-//           <Route path="/faqs" element={<FAQs />} />
-//           <Route path="/contact" element={<Contact />} />
-//           <Route path="/free-demo" element={<FreeDemo />} />
-//           <Route path="/ai-demo" element={<AIDemo />} />
-//           <Route path="/login" element={<Login />} />
-//           <Route path="/signup" element={<Signup />} />
-//           <Route path="/forgot-password" element={<ForgotPassword />} />
-//           <Route path="/unauthorized" element={
-//             <div className="unauthorized-page text-center mt-5">
-//               <h1>401 - Unauthorized Access</h1>
-//               <p>You don't have permission to access this page.</p>
-//               <Link to="/" className="btn btn-primary mt-3">Return Home</Link>
-//             </div>
-//           } />
-
-//           {/* Profile Page - Protected */}
-//           <Route path="/profile" element={
-//             <ProtectedRoute>
-//               <ProfilePage />
-//             </ProtectedRoute>
-//           } />
-
-//           {/* Student Routes */}
-//           <Route path="/student/dashboard" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="student"><Home1 /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-
-//           {/* Learn Routes */}
-//           {['', 'class7', 'class8', 'class9', 'class10'].map(cls => (
-//             <Route
-//               key={cls}
-//               path={`/learn/${cls}`}
-//               element={
-//                 <ProtectedRoute>
-//                   <RoleRoute requiredRole="student"><Learn /></RoleRoute>
-//                 </ProtectedRoute>
-//               }
-//             />
-//           ))}
-
-//           {/* Lesson */}
-//           <Route path="/lesson/:classId/:subject/:chapterNumber" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="student"><LessonPage /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-
-//           {/* Practice & Mock Test */}
-//           <Route path="/practice" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="student"><Practice /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-//           <Route path="/practice-subject/:subjectId" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="student"><PracticeSubjectPage /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-//           <Route path="/practice-questions" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="student"><PracticeQuestionPage /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-//           <Route path="/mock-test/:subjectId" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="student"><MockTestSubjectPage syllabus={MockTestSyllabus} /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-//           <Route path="/mock-test-questions" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="student"><MockTestQuestionsPage /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-//           <Route path="/quick-practice" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="student"><QuickPractice /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-//           <Route path="/mock-test" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="student"><MockTest /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-//           <Route path="/career" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="student"><Career /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-
-//           {/* Removed Mentorship and Event Registration Routes */}
-
-//           <Route path="/learn/quizzes" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="student"><Quizzes /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-//           <Route path="/learn/recordings" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="student"><Recordings /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-
-//           {/* User Details Page */}
-//           <Route path="/user-details" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="student"><UserDetailsPage /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-
-//           {/* Quiz Test */}
-//           <Route path="/quiz-test" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="student"><QuizTestPage /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-
-//           {/* Parent Routes */}
-//           <Route path="/parent/dashboard" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="parent"><ParentDashboard /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-//           <Route path="/parent/attendance" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="parent"><Attendance /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-//           <Route path="/parent/child-profile" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="parent"><ChildProfile /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-//           <Route path="/parent/fees" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="parent"><Fees /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-//           <Route path="/parent/homework" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="parent"><HomeWork /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-//           <Route path="/parent/reports" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="parent"><MockTestReports /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-//           <Route path="/parent/progress" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="parent"><Progress /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-//           <Route path="/parent/study-planner" element={
-//             <ProtectedRoute>
-//               <RoleRoute requiredRole="parent"><StudyPlanner /></RoleRoute>
-//             </ProtectedRoute>
-//           } />
-
-//           {/* Catch-All */}
-//           <Route path="*" element={<Navigate to="/" replace />} />
-//         </Routes>
-
-//         {/* Footer */}
-//         {!hideNavbarFooter && !isStudentPage && !isParentPage && <Footer />}
-
-//         {/* Student Chatbox */}
-//         {isStudentPage && !hideStudentNavbar && !isMockTestPage && <div className="student-chatbox-container"><Chatbox /></div>}
-//       </div>
-//     </QuizProvider>
-//   );
-// }
-
-// export default App;
-
-
-
-
-
-
-
-import { Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation, Link, useNavigate } from 'react-router-dom';
 import { QuizProvider, useQuiz } from './modules/student/QuizContext';
- 
-// Home Modules
+
+// ====== TEACHER DASHBOARD MODULES ======
+import Sidebar from './modules/teacher/Sidebar';
+import DailyAttendanceView from './modules/teacher/DailyAttendanceView';
+import MonthlyReportView from './modules/teacher/MonthlyReportView';
+import Dashboard from './modules/teacher/Dashboard';
+import UserList from './modules/teacher/UserList';
+import StudentDetails from './modules/teacher/StudentDetails';
+import ParentDetails from './modules/teacher/ParentDetails';
+import StudentResults from './modules/teacher/StudentResults';
+import StudentDetail from './modules/teacher/StudentDetail';
+
+// ====== HOME MODULES ======
 import Navbar from './modules/home/Navbar';
 import HeroSection from './modules/home/HeroSection';
 import Features from './modules/home/Features';
@@ -350,16 +27,15 @@ import Footer from './modules/home/Footer';
 import FAQs from './modules/home/FAQs';
 import Contact from './modules/home/Contact';
 import FreeDemo from './modules/home/FreeDemo';
-import ProfilePage from './modules/home/ProfilePage';
 import FloatingChatBot from './modules/home/FloatingChatBot';
 import AIDemo from './modules/home/AIDemo';
- 
-// Auth Modules
+
+// ====== AUTH MODULES ======
 import Login from './modules/login/Login';
 import Signup from './modules/login/Signup';
 import ForgotPassword from './modules/login/ForgotPassword';
- 
-// Student Modules
+
+// ====== STUDENT MODULES ======
 import Navbarrr from './modules/student/Navbarrr';
 import Home1 from './modules/student/Home1';
 import Learn from './modules/student/Learn';
@@ -372,19 +48,19 @@ import Recordings from './modules/student/Recordings';
 import QuickPractice from './modules/student/QuickPractice';
 import MockTest from './modules/student/MockTest';
 import UserDetailsPage from './modules/student/UserDetailsPage';
-import StudyRoom from './modules/student/StudyRoom'; // New import for StudyRoom
- 
-// Practice & Mock Test Modules
+import StudyRoom from './modules/student/StudyRoom';
+
+// ====== PRACTICE & MOCK TEST MODULES ======
 import PracticeSubjectPage from './modules/student/PracticeSubjectPage';
 import PracticeQuestionPage from './modules/student/PracticeQuestionPage';
 import MockTestSubjectPage from './modules/student/MockTestSubjectPage';
 import MockTestQuestionsPage from './modules/student/MockTestQuestionsPage';
 import MockTestSyllabus from './modules/student/MockTestSyllabus';
- 
-// Quiz Test Page
+
+// ====== QUIZ TEST PAGE ======
 import QuizTestPage from './modules/student/QuizTestPage';
- 
-// Parent Modules
+
+// ====== PARENT MODULES ======
 import ParentDashboard from './modules/parent/ParentDashboard';
 import Attendance from './modules/parent/Attendance';
 import ChildProfile from './modules/parent/ChildProfile';
@@ -393,82 +69,117 @@ import HomeWork from './modules/parent/HomeWork';
 import MockTestReports from './modules/parent/MockTestReports';
 import Progress from './modules/parent/Progress';
 import StudyPlanner from './modules/parent/StudyPlanner';
- 
+
 import './modules/parent/styles.css';
- 
-// Protected route wrapper
+
+// ====== PROTECTED ROUTES ======
 const ProtectedRoute = ({ children }) => {
   const isAuthenticated = !!localStorage.getItem('userToken');
   return isAuthenticated ? children : <Navigate to="/login" replace />;
 };
- 
-// Role-based route wrapper
+
 const RoleRoute = ({ children, requiredRole }) => {
   const userRole = localStorage.getItem('userRole');
   if (!userRole) return <Navigate to="/login" replace />;
   return userRole === requiredRole ? children : <Navigate to="/unauthorized" replace />;
 };
- 
+
+// ====== MAIN APP COMPONENT ======
 function App() {
   const location = useLocation();
   const { isQuizActive } = useQuiz();
- 
-  // Paths where Navbar/Footer should be hidden
+  const navigate = useNavigate();
+
+  // ===== TEACHER DASHBOARD STATE =====
+  const [currentTime, setCurrentTime] = useState(new Date());
+  const [currentView, setCurrentView] = useState('dashboard');
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [selectedStudent, setSelectedStudent] = useState(null);
+
+  useEffect(() => {
+    const timer = setInterval(() => setCurrentTime(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const handleViewStudentDetails = (student) => {
+    setSelectedStudent(student);
+    setCurrentView('studentDetail');
+  };
+
+  const handleBackToResults = () => {
+    setSelectedStudent(null);
+    setCurrentView('results');
+  };
+
+  const teacherViews = {
+    dashboard: <Dashboard currentTime={currentTime} />,
+    daily: <DailyAttendanceView currentTime={currentTime} />,
+    monthly: <MonthlyReportView />,
+    userlist: <UserList onViewChange={setCurrentView} />,
+    students: <StudentDetails onViewChange={() => setCurrentView('results')} />,
+    parents: <ParentDetails />,
+    results: <StudentResults onViewStudentDetails={handleViewStudentDetails} />,
+    studentDetail: selectedStudent
+      ? <StudentDetail selectedStudent={selectedStudent} onBack={handleBackToResults} />
+      : <StudentResults onViewStudentDetails={handleViewStudentDetails} />
+  };
+
+  // ===== PAGE CONDITIONS =====
   const hideNavbarFooter = [
-    '/login',
-    '/signup',
-    '/forgot-password',
-    '/unauthorized',
-    '/profile',
-    '/user-details'
+    '/login', '/signup', '/forgot-password', '/unauthorized', '/profile', '/user-details'
   ].includes(location.pathname);
- 
-  // Student routes detection
+
   const isStudentPage = [
-    '/learn',
-    '/practice',
-    '/career',
-    '/study-room',
-    '/student/dashboard',
-    '/lesson',
-    '/practice-subject',
-    '/mock-test',
-    '/practice-questions',
-    '/mock-test-questions',
-    '/learn/quizzes',
-    '/learn/recordings',
-    '/quick-practice',
-    '/quiz-test'
+    '/learn', '/practice', '/career', '/study-room', '/student/dashboard', '/lesson',
+    '/practice-subject', '/mock-test', '/practice-questions', '/mock-test-questions',
+    '/learn/quizzes', '/learn/recordings', '/quick-practice', '/quiz-test'
   ].some(path => location.pathname.startsWith(path));
- 
-  // Parent routes detection
+
   const isParentPage = location.pathname.startsWith('/parent');
- 
-  // Hide student navbar only on Quick Practice, Profile, and User Details pages
-  const hideStudentNavbar = [
-    '/quick-practice',
-    '/profile',
-    '/user-details'
-  ].some(path => location.pathname.startsWith(path));
- 
-  // Mock test routes where chatbot should be hidden
-  const isMockTestPage = [
-    '/mock-test',
-    '/mock-test-questions',
-    '/quiz-test'
-  ].some(path => location.pathname.startsWith(path));
- 
+  const isTeacherPage = location.pathname.startsWith('/teacher');
+  const hideStudentNavbar = ['/quick-practice', '/profile', '/user-details']
+    .some(path => location.pathname.startsWith(path));
+
+  const isMockTestPage = ['/mock-test', '/mock-test-questions', '/quiz-test']
+    .some(path => location.pathname.startsWith(path));
+
+  // ===== MAIN RETURN =====
   return (
     <QuizProvider>
       <div className="app-container">
-        {/* Home Navbar */}
-        {!hideNavbarFooter && !isStudentPage && !isParentPage && <Navbar />}
- 
-        {/* Student Navbar */}
+        {/* HOME NAVBAR */}
+        {!hideNavbarFooter && !isStudentPage && !isParentPage && !isTeacherPage && <Navbar />}
+
+        {/* STUDENT NAVBAR */}
         {isStudentPage && !hideStudentNavbar && <Navbarrr />}
- 
+
+        {/* TEACHER DASHBOARD VIEW */}
+        {isTeacherPage && (
+          <div style={{ display: 'flex', minHeight: '100vh', fontFamily: 'Arial, sans-serif' }}>
+            <Sidebar
+              isOpen={sidebarOpen}
+              onToggle={() => setSidebarOpen(!sidebarOpen)}
+              currentView={currentView}
+              onViewChange={setCurrentView}
+              currentTime={currentTime}
+            />
+            <main
+              style={{
+                marginLeft: sidebarOpen ? '280px' : '80px',
+                transition: 'margin-left 0.3s ease',
+                minHeight: '100vh',
+                backgroundColor: '#F4F8FB',
+                padding: '20px',
+              }}
+            >
+              {teacherViews[currentView] || teacherViews.dashboard}
+            </main>
+          </div>
+        )}
+
+        {/* MAIN ROUTES */}
         <Routes>
-          {/* Public Routes */}
+          {/* HOME ROUTES */}
           <Route path="/" element={<>
             <HeroSection />
             <Features />
@@ -489,7 +200,9 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/free-demo" element={<FreeDemo />} />
           <Route path="/ai-demo" element={<AIDemo />} />
-          <Route path="/login" element={<Login />} />
+
+          {/* AUTH ROUTES */}
+          <Route path="/login" element={<LoginWrapper />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/unauthorized" element={
@@ -499,181 +212,60 @@ function App() {
               <Link to="/" className="btn btn-primary mt-3">Return Home</Link>
             </div>
           } />
- 
-          {/* Profile Page - Protected */}
-          <Route path="/profile" element={
-            <ProtectedRoute>
-              <ProfilePage />
-            </ProtectedRoute>
-          } />
- 
-          {/* Student Routes */}
-          <Route path="/student/dashboard" element={
+
+          {/* STUDENT ROUTES */}
+          <Route path="/student/*" element={
             <ProtectedRoute>
               <RoleRoute requiredRole="student"><Home1 /></RoleRoute>
             </ProtectedRoute>
           } />
- 
-          {/* Learn Routes */}
-          {['', 'class7', 'class8', 'class9', 'class10'].map(cls => (
-            <Route
-              key={cls}
-              path={`/learn/${cls}`}
-              element={
-                <ProtectedRoute>
-                  <RoleRoute requiredRole="student"><Learn /></RoleRoute>
-                </ProtectedRoute>
-              }
-            />
-          ))}
- 
-          {/* Lesson */}
-          <Route path="/lesson/:classId/:subject/:chapterNumber" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="student"><LessonPage /></RoleRoute>
-            </ProtectedRoute>
-          } />
- 
-          {/* Practice & Mock Test */}
-          <Route path="/practice" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="student"><Practice /></RoleRoute>
-            </ProtectedRoute>
-          } />
-          <Route path="/practice-subject/:subjectId" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="student"><PracticeSubjectPage /></RoleRoute>
-            </ProtectedRoute>
-          } />
-          <Route path="/practice-questions" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="student"><PracticeQuestionPage /></RoleRoute>
-            </ProtectedRoute>
-          } />
-          <Route path="/mock-test/:subjectId" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="student"><MockTestSubjectPage syllabus={MockTestSyllabus} /></RoleRoute>
-            </ProtectedRoute>
-          } />
-          <Route path="/mock-test-questions" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="student"><MockTestQuestionsPage /></RoleRoute>
-            </ProtectedRoute>
-          } />
-          <Route path="/quick-practice" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="student"><QuickPractice /></RoleRoute>
-            </ProtectedRoute>
-          } />
-          <Route path="/mock-test" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="student"><MockTest /></RoleRoute>
-            </ProtectedRoute>
-          } />
-          <Route path="/career" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="student"><Career /></RoleRoute>
-            </ProtectedRoute>
-          } />
-          <Route path="/study-room" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="student"><StudyRoom /></RoleRoute>
-            </ProtectedRoute>
-          } />
- 
-          {/* Removed Mentorship and Event Registration Routes */}
- 
-          <Route path="/learn/quizzes" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="student"><Quizzes /></RoleRoute>
-            </ProtectedRoute>
-          } />
-          <Route path="/learn/recordings" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="student"><Recordings /></RoleRoute>
-            </ProtectedRoute>
-          } />
- 
-          {/* User Details Page */}
-          <Route path="/user-details" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="student"><UserDetailsPage /></RoleRoute>
-            </ProtectedRoute>
-          } />
- 
-          {/* Quiz Test */}
-          <Route path="/quiz-test" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="student"><QuizTestPage /></RoleRoute>
-            </ProtectedRoute>
-          } />
- 
-          {/* Parent Routes */}
-          <Route path="/parent/dashboard" element={
+
+          {/* PARENT ROUTES */}
+          <Route path="/parent/*" element={
             <ProtectedRoute>
               <RoleRoute requiredRole="parent"><ParentDashboard /></RoleRoute>
             </ProtectedRoute>
           } />
-          <Route path="/parent/attendance" element={
+
+          {/* TEACHER ROUTES */}
+          <Route path="/teacher/*" element={
             <ProtectedRoute>
-              <RoleRoute requiredRole="parent"><Attendance /></RoleRoute>
+              <RoleRoute requiredRole="teacher">
+                {/* Layout handled globally above */}
+                <></>
+              </RoleRoute>
             </ProtectedRoute>
           } />
-          <Route path="/parent/child-profile" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="parent"><ChildProfile /></RoleRoute>
-            </ProtectedRoute>
-          } />
-          <Route path="/parent/fees" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="parent"><Fees /></RoleRoute>
-            </ProtectedRoute>
-          } />
-          <Route path="/parent/homework" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="parent"><HomeWork /></RoleRoute>
-            </ProtectedRoute>
-          } />
-          <Route path="/parent/reports" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="parent"><MockTestReports /></RoleRoute>
-            </ProtectedRoute>
-          } />
-          <Route path="/parent/progress" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="parent"><Progress /></RoleRoute>
-            </ProtectedRoute>
-          } />
-          <Route path="/parent/study-planner" element={
-            <ProtectedRoute>
-              <RoleRoute requiredRole="parent"><StudyPlanner /></RoleRoute>
-            </ProtectedRoute>
-          } />
- 
-          {/* Catch-All */}
+
+          {/* CATCH-ALL */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
- 
-        {/* Footer */}
-        {!hideNavbarFooter && !isStudentPage && !isParentPage && <Footer />}
- 
-        {/* Student Chatbox */}
-        {isStudentPage && !hideStudentNavbar && !isMockTestPage && <div className="student-chatbox-container"><Chatbox /></div>}
+
+        {/* FOOTER */}
+        {!hideNavbarFooter && !isStudentPage && !isParentPage && !isTeacherPage && <Footer />}
+
+        {/* STUDENT CHATBOX */}
+        {isStudentPage && !hideStudentNavbar && !isMockTestPage && (
+          <div className="student-chatbox-container">
+            <Chatbox />
+          </div>
+        )}
       </div>
     </QuizProvider>
   );
 }
- 
+
+// ===== LOGIN WRAPPER =====
+const LoginWrapper = () => {
+  const navigate = useNavigate();
+
+  const handleLoginSuccess = (role) => {
+    if (role === 'teacher') navigate('/teacher/dashboard');
+    else if (role === 'student') navigate('/student/dashboard');
+    else if (role === 'parent') navigate('/parent/dashboard');
+  };
+
+  return <Login onLoginSuccess={handleLoginSuccess} />;
+};
+
 export default App;
- 
-
-
-
-
-
-
-
-
-
-
-
