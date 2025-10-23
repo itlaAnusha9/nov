@@ -1596,7 +1596,7 @@
     "trackProgress": "വിശദമായ വിശകലനവും ഡാറ്റയും ഉപയോഗിച്ച് നിന്റെ പുരോഗതി നിരീക്ഷിക്കുക"
   },
   "readyToExcel": "നിന്റെ പഠനത്തിൽ മികച്ചത് ആകാൻ തയ്യാറാണോ?",
-  "joinStudents": "NOVYAയോടൊപ്പം തങ്ങളുടെ ഗ്രേഡുകൾ മെച്ചപ്പെടുത്തുന്ന ആയിരക്കണക്കിന് വിദ്യാർത്ഥികളുമായി ചേരൂ"
+  "joinStudents": "NOVYAയോടൊപ്പം തങ്ങളുടെ ഗ്രേഡുകൾ മെച്ചപ്പെടുത്തുന്ന ആയിരക്കണക്കിന് വിദ്യാർത്ഥികളുമായി ചേരൂ",
 
 
 
@@ -1604,9 +1604,134 @@
 
  
 
+  "parentdashboard": {
+    "greeting": {
+      "morning": "സുപ്രഭാതം",
+      "afternoon": "ശുഭ മധ്യാഹ്നം",
+      "evening": "ശുഭ സായാഹ്നം"
+    },
+    "welcome": "നിങ്ങളുടെ ഡാഷ്ബോർഡിലേക്ക് സ്വാഗതം"
+  },
+  "notifications": {
+    "newAssignment": "പുതിയ അസൈൻമെന്റ്",
+    "assignmentMessage": "ഗണിത അസൈൻമെന്റ് പോസ്റ്റ് ചെയ്തു",
+    "progressReport": "പുരോഗതി റിപ്പോർട്ട്",
+    "progressMessage": "വാരാന്തര പുരോഗതി റിപ്പോർട്ട് ലഭ്യമാണ്",
+    "parentMeeting": "പാരന്റ് മീറ്റിംഗ്",
+    "meetingMessage": "സജ്ജീകരിച്ച പാരന്റ്-ടീച്ചർ മീറ്റിംഗ്",
+    "attendance": "ഹാജർ അലേർട്ട്",
+    "attendanceMessage": "വിദ്യാർത്ഥി ഹാജർ രേഖപ്പെടുത്തി",
+    "hoursAgo": "{{count}} മണിക്കൂർ മുമ്പ്",
+    "hoursAgo_plural": "{{count}} മണിക്കൂർ മുമ്പ്",
+    "daysAgo": "{{count}} ദിവസം മുമ്പ്",
+    "daysAgo_plural": "{{count}} ദിവസം മുമ്പ്"
+  },
+  "common": {
+    "searchPlaceholder": "പ്രവർത്തനങ്ങൾ തിരയുക...",
+    "language": "ഭാഷ",
+    "notifications": "അറിയിപ്പുകൾ",
+    "settings": "സെറ്റിംഗുകൾ",
+    "clearAll": "എല്ലാം മായ്ക്കുക",
+    "noNotifications": "അറിയിപ്പുകളൊന്നുമില്ല",
+    "theme": "തീം",
+    "darkMode": "ഡാർക്ക് മോഡ്",
+    "lightMode": "ലൈറ്റ് മോഡ്",
+    "close": "അടയ്ക്കുക",
+    "role": "റോൾ: ടീച്ചർ",
+    "viewAll": "എല്ലാം കാണുക",
+    "viewDetailedResults": "വിശദമായ ഫലങ്ങൾ കാണുക",
+    "viewAllActivities": "എല്ലാ പ്രവർത്തനങ്ങളും കാണുക",
+    "viewAllMessages": "എല്ലാ സന്ദേശങ്ങളും കാണുക",
+    "new": "പുതിയ",
+    "score": "സ്കോർ",
+    "highPriority": "ഉയർന്ന മുൻഗണന",
+    "noResults": "\"{{term}}\" ഉള്ള പ്രവർത്തനങ്ങൾ ഒന്നും കണ്ടെത്തിയില്ല"
+  },
+  "dashboard": {
+    "title": "ഡാഷ്ബോർഡ്",
+    "totalStudents": "മൊത്തം വിദ്യാർത്ഥികൾ",
+    "activeStudents": "സജീവം",
+    "parentsConnected": "കണക്റ്റുചെയ്ത പാരന്റുമാർ",
+    "allParentsLinked": "എല്ലാ പാരന്റുമാരും ലിങ്ക് ചെയ്തിരിക്കുന്നു",
+    "avgPerformance": "ശരാശരി പ്രകടനം",
+    "classAverage": "ക്ലാസ് ശരാശരി",
+    "attendanceRate": "ഹാജർ നിരക്ക്",
+    "thisMonth": "ഈ മാസം",
+    "assessmentAnalytics": "അസസ്മെന്റ് അനലിറ്റിക്സ്",
+    "performanceDistribution": "പ്രകടന വിതരണം",
+    "subjectWisePerformance": "വിഷയം അനുസരിച്ചുള്ള പ്രകടനം",
+    "assessmentTypes": "അസസ്മെന്റ് തരങ്ങൾ",
+    "studentProgressTrend": "വിദ്യാർത്ഥി പുരോഗതി ട്രെൻഡ്",
+    "quickStatistics": "ദ്രുത സ്ഥിതിവിവരക്കണക്കുകൾ",
+    "thisWeek": "ഈ ആഴ്ച",
+    "quizCompleted": "ക്വിസ് പൂർത്തിയായി",
+    "mockTests": "മോക്ക് ടെസ്റ്റുകൾ",
+    "assignments": "അസൈൻമെന്റുകൾ",
+    "pendingReviews": "തീർപ്പാക്കാത്ത അവലോകനങ്ങൾ",
+    "latestAssessments": "ഏറ്റവും പുതിയ അസസ്മെന്റുകൾ",
+    "recent": "സമീപകാല",
+    "average": "ശരാശരി",
+    "completed": "പൂർത്തിയായി",
+    "recentActivities": "സമീപകാല പ്രവർത്തനങ്ങൾ",
+    "live": "ലൈവ്",
+    "filtered": "ഫിൽട്ടർ ചെയ്തത്: {{count}}",
+    "communicationOverview": "ആശയവിനിമയ അവലോകനം",
+    "studentMessages": "വിദ്യാർത്ഥി സന്ദേശങ്ങൾ",
+    "parentMessages": "പാരന്റ് സന്ദേശങ്ങൾ",
+    "meetingRequests": "മീറ്റിംഗ് അഭ്യർത്ഥനകൾ",
+    "quickActions": "ദ്രുത പ്രവർത്തനങ്ങൾ",
+    "createQuiz": "ക്വിസ് സൃഷ്ടിക്കുക",
+    "viewReports": "റിപ്പോർട്ടുകൾ കാണുക",
+    "sendAnnouncement": "അറിയിപ്പ് അയയ്ക്കുക",
+    "markAttendance": "ഹാജർ രേഖപ്പെടുത്തുക"
+  },
+  "performance": {
+    "excellent": "മികച്ച (90-100%)",
+    "good": "നല്ല (80-89%)",
+    "average": "ശരാശരി (70-79%)",
+    "needsImprovement": "മെച്ചപ്പെടുത്തേണ്ടതുണ്ട്",
+    "total": "മൊത്തം"
+  },
+  "subjects": {
+    "mathematics": "ഗണിതം",
+    "physics": "ഭൗതികശാസ്ത്രം",
+    "chemistry": "രസതന്ത്രം",
+    "biology": "ജീവശാസ്ത്രം",
+    "computerScience": "കമ്പ്യൂട്ടർ സയൻസ്",
+    "english": "ഇംഗ്ലീഷ്"
+  },
+  "assessmentTypes": {
+    "quizzes": "ക്വിസുകൾ",
+    "mockTests": "മോക്ക് ടെസ്റ്റുകൾ",
+    "assignments": "അസൈൻമെന്റുകൾ",
+    "projects": "പ്രോജക്റ്റുകൾ"
+  },
+  "activityTypes": {
+    "quiz": "ക്വിസ്",
+    "communication": "ആശയവിനിമയം",
+    "attendance": "ഹാജർ",
+    "performance": "പ്രകടനം",
+    "system": "സിസ്റ്റം"
+  },
+  "profile": {
+    "email": "ഇമെയിൽ",
+    "contact": "കോൺടാക്റ്റ്",
+    "department": "വകുപ്പ്",
+    "students": "വിദ്യാർത്ഥികൾ",
+    "close": "അടയ്ക്കുക"
+  },
+  "time": {
+    "minutesAgo": "{{count}} മിനിറ്റ് മുമ്പ്",
+    "minutesAgo_plural": "{{count}} മിനിറ്റ് മുമ്പ്",
+    "hoursAgo": "{{count}} മണിക്കൂർ മുമ്പ്",
+    "hoursAgo_plural": "{{count}} മണിക്കൂർ മുമ്പ്",
+    "daysAgo": "{{count}} ദിവസം മുമ്പ്",
+    "daysAgo_plural": "{{count}} ദിവസം മുമ്പ്"
+  }
+}
   
 
 
  
-}
+
  

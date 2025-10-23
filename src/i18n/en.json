@@ -1595,15 +1595,163 @@
     "trackProgress": "Monitor your improvement with comprehensive analytics and insights"
   },
   "readyToExcel": "Ready to Excel in Your Studies?",
-  "joinStudents": "Join thousands of students who are already improving their grades with NOVYA"
+  "joinStudents": "Join thousands of students who are already improving their grades with NOVYA",
+  
+
+
+
+
+  "sidebar": {
+    "title": "Teacher Dashboard",
+    "menu": {
+      "dashboard": "Dashboard",
+      "daily": "Daily Attendance",
+      "monthly": "Attendance Report",
+      "userlist": "Users List",
+      "students": "Student Details",
+      "parents": "Parent Details",
+      "results": "Student Results"
+    },
+    "user": {
+      "name": "Teacher",
+      "role": "Administrator",
+      "account": "Teacher Account"
+    },
+    "time": {
+      "format": "en-US"
+    }
+  
+
+    
+},
 
 
 
 
 
 
- 
+  "parentdashboard": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "welcome": "Welcome to your dashboard"
+  },
+  "notifications": {
+    "newAssignment": "New Assignment",
+    "assignmentMessage": "Mathematics assignment has been posted",
+    "progressReport": "Progress Report",
+    "progressMessage": "Weekly progress report is available",
+    "parentMeeting": "Parent Meeting",
+    "meetingMessage": "Scheduled parent-teacher meeting",
+    "attendance": "Attendance Alert",
+    "attendanceMessage": "Student attendance marked",
+    "hoursAgo": "{{count}} hour ago",
+    "hoursAgo_plural": "{{count}} hours ago",
+    "daysAgo": "{{count}} day ago",
+    "daysAgo_plural": "{{count}} days ago"
+  },
+  "common": {
+    "searchPlaceholder": "Search activities...",
+    "language": "Language",
+    "notifications": "Notifications",
+    "settings": "Settings",
+    "clearAll": "Clear All",
+    "noNotifications": "No notifications",
+    "theme": "Theme",
+    "darkMode": "Dark Mode",
+    "lightMode": "Light Mode",
+    "close": "Close",
+    "role": "Role: Teacher",
+    "viewAll": "View All",
+    "viewDetailedResults": "View Detailed Results",
+    "viewAllActivities": "View All Activities",
+    "viewAllMessages": "View All Messages",
+    "new": "New",
+    "score": "Score",
+    "highPriority": "High Priority",
+    "noResults": "No activities found matching \"{{term}}\""
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "totalStudents": "Total Students",
+    "activeStudents": "Active",
+    "parentsConnected": "Parents Connected",
+    "allParentsLinked": "All parents linked",
+    "avgPerformance": "Avg Performance",
+    "classAverage": "Class average",
+    "attendanceRate": "Attendance Rate",
+    "thisMonth": "This month",
+    "assessmentAnalytics": "Assessment Analytics",
+    "performanceDistribution": "Performance Distribution",
+    "subjectWisePerformance": "Subject-wise Performance",
+    "assessmentTypes": "Assessment Types",
+    "studentProgressTrend": "Student Progress Trend",
+    "quickStatistics": "Quick Statistics",
+    "thisWeek": "This Week",
+    "quizCompleted": "Quiz Completed",
+    "mockTests": "Mock Tests",
+    "assignments": "Assignments",
+    "pendingReviews": "Pending Reviews",
+    "latestAssessments": "Latest Assessments",
+    "recent": "Recent",
+    "average": "Avg",
+    "completed": "completed",
+    "recentActivities": "Recent Activities",
+    "live": "Live",
+    "filtered": "Filtered: {{count}}",
+    "communicationOverview": "Communication Overview",
+    "studentMessages": "Student Messages",
+    "parentMessages": "Parent Messages",
+    "meetingRequests": "Meeting Requests",
+    "quickActions": "Quick Actions",
+    "createQuiz": "Create Quiz",
+    "viewReports": "View Reports",
+    "sendAnnouncement": "Send Announcement",
+    "markAttendance": "Mark Attendance"
+  },
+  "performance": {
+    "excellent": "Excellent (90-100%)",
+    "good": "Good (80-89%)",
+    "average": "Average (70-79%)",
+    "needsImprovement": "Needs Improvement",
+    "total": "Total"
+  },
+  "subjects": {
+    "mathematics": "Mathematics",
+    "physics": "Physics",
+    "chemistry": "Chemistry",
+    "biology": "Biology",
+    "computerScience": "Computer Science",
+    "english": "English"
+  },
+  "assessmentTypes": {
+    "quizzes": "Quizzes",
+    "mockTests": "Mock Tests",
+    "assignments": "Assignments",
+    "projects": "Projects"
+  },
+  "activityTypes": {
+    "quiz": "Quiz",
+    "communication": "Communication",
+    "attendance": "Attendance",
+    "performance": "Performance",
+    "system": "System"
+  },
+  "profile": {
+    "email": "Email",
+    "contact": "Contact",
+    "department": "Department",
+    "students": "Students",
+    "close": "Close"
+  },
+  "time": {
+    "minutesAgo": "{{count}} minute ago",
+    "minutesAgo_plural": "{{count}} minutes ago",
+    "hoursAgo": "{{count}} hour ago",
+    "hoursAgo_plural": "{{count}} hours ago",
+    "daysAgo": "{{count}} day ago",
+    "daysAgo_plural": "{{count}} days ago"
+  }
 }
-
-
-

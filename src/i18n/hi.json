@@ -1606,18 +1606,165 @@
     "trackProgress": "व्यापक विश्लेषण और अंतर्दृष्टि के साथ अपनी प्रगति की निगरानी करें"
   },
   "readyToExcel": "अपने अध्ययन में उत्कृष्टता प्राप्त करने के लिए तैयार हैं?",
-  "joinStudents": "NOVYA के साथ अपने ग्रेड में सुधार कर रहे हजारों छात्रों में शामिल हों"
-
-
-
-
-
- 
-
+  "joinStudents": "NOVYA के साथ अपने ग्रेड में सुधार कर रहे हजारों छात्रों में शामिल हों",
 
 
 
 
  
+
+  "sidebar": {
+    "title": "शिक्षक डैशबोर्ड",
+    "menu": {
+      "dashboard": "डैशबोर्ड",
+      "daily": "दैनिक उपस्थिति",
+      "monthly": "उपस्थिति रिपोर्ट",
+      "userlist": "उपयोगकर्ता सूची",
+      "students": "छात्र विवरण",
+      "parents": "अभिभावक विवरण",
+      "results": "छात्र परिणाम"
+    },
+    "user": {
+      "name": "शिक्षक",
+      "role": "प्रशासक",
+      "account": "शिक्षक खाता"
+    },
+    "time": {
+      "format": "hi-IN"
+    }
+  },
+
+  "parentdashboard": {
+    "greeting": {
+      "morning": "सुप्रभात",
+      "afternoon": "नमस्कार",
+      "evening": "शुभ संध्या"
+    },
+    "welcome": "आपके डैशबोर्ड में स्वागत है"
+  },
+  "notifications": {
+    "newAssignment": "नया असाइनमेंट",
+    "assignmentMessage": "गणित का असाइनमेंट पोस्ट किया गया है",
+    "progressReport": "प्रगति रिपोर्ट",
+    "progressMessage": "साप्ताहिक प्रगति रिपोर्ट उपलब्ध है",
+    "parentMeeting": "अभिभावक बैठक",
+    "meetingMessage": "निर्धारित अभिभावक-शिक्षक बैठक",
+    "attendance": "उपस्थिति सचेतक",
+    "attendanceMessage": "छात्र की उपस्थिति दर्ज की गई",
+    "hoursAgo": "{{count}} घंटे पहले",
+    "hoursAgo_plural": "{{count}} घंटे पहले",
+    "daysAgo": "{{count}} दिन पहले",
+    "daysAgo_plural": "{{count}} दिन पहले"
+  },
+  "common": {
+    "searchPlaceholder": "गतिविधियाँ खोजें...",
+    "language": "भाषा",
+    "notifications": "सूचनाएं",
+    "settings": "सेटिंग्स",
+    "clearAll": "सभी साफ करें",
+    "noNotifications": "कोई सूचना नहीं",
+    "theme": "थीम",
+    "darkMode": "डार्क मोड",
+    "lightMode": "लाइट मोड",
+    "close": "बंद करें",
+    "role": "भूमिका: शिक्षक",
+    "viewAll": "सभी देखें",
+    "viewDetailedResults": "विस्तृत परिणाम देखें",
+    "viewAllActivities": "सभी गतिविधियाँ देखें",
+    "viewAllMessages": "सभी संदेश देखें",
+    "new": "नया",
+    "score": "स्कोर",
+    "highPriority": "उच्च प्राथमिकता",
+    "noResults": "\"{{term}}\" से मेल खाती कोई गतिविधि नहीं मिली"
+  },
+  "dashboard": {
+    "title": "डैशबोर्ड",
+    "totalStudents": "कुल छात्र",
+    "activeStudents": "सक्रिय",
+    "parentsConnected": "जुड़े अभिभावक",
+    "allParentsLinked": "सभी अभिभावक जुड़े हुए हैं",
+    "avgPerformance": "औसत प्रदर्शन",
+    "classAverage": "कक्षा औसत",
+    "attendanceRate": "उपस्थिति दर",
+    "thisMonth": "इस महीने",
+    "assessmentAnalytics": "मूल्यांकन विश्लेषण",
+    "performanceDistribution": "प्रदर्शन वितरण",
+    "subjectWisePerformance": "विषय-वार प्रदर्शन",
+    "assessmentTypes": "मूल्यांकन प्रकार",
+    "studentProgressTrend": "छात्र प्रगति प्रवृत्ति",
+    "quickStatistics": "त्वरित आँकड़े",
+    "thisWeek": "इस सप्ताह",
+    "quizCompleted": "क्विज पूर्ण",
+    "mockTests": "मॉक टेस्ट",
+    "assignments": "असाइनमेंट",
+    "pendingReviews": "लंबित समीक्षाएं",
+    "latestAssessments": "नवीनतम मूल्यांकन",
+    "recent": "हालिया",
+    "average": "औसत",
+    "completed": "पूर्ण",
+    "recentActivities": "हालिया गतिविधियाँ",
+    "live": "लाइव",
+    "filtered": "फ़िल्टर किया गया: {{count}}",
+    "communicationOverview": "संचार अवलोकन",
+    "studentMessages": "छात्र संदेश",
+    "parentMessages": "अभिभावक संदेश",
+    "meetingRequests": "बैठक अनुरोध",
+    "quickActions": "त्वरित कार्य",
+    "createQuiz": "क्विज बनाएं",
+    "viewReports": "रिपोर्ट देखें",
+    "sendAnnouncement": "घोषणा भेजें",
+    "markAttendance": "उपस्थिति दर्ज करें"
+  },
+  "performance": {
+    "excellent": "उत्कृष्ट (90-100%)",
+    "good": "अच्छा (80-89%)",
+    "average": "औसत (70-79%)",
+    "needsImprovement": "सुधार की आवश्यकता",
+    "total": "कुल"
+  },
+  "subjects": {
+    "mathematics": "गणित",
+    "physics": "भौतिक विज्ञान",
+    "chemistry": "रसायन विज्ञान",
+    "biology": "जीव विज्ञान",
+    "computerScience": "कंप्यूटर विज्ञान",
+    "english": "अंग्रेज़ी"
+  },
+  "assessmentTypes": {
+    "quizzes": "क्विज़",
+    "mockTests": "मॉक टेस्ट",
+    "assignments": "असाइनमेंट",
+    "projects": "प्रोजेक्ट"
+  },
+  "activityTypes": {
+    "quiz": "क्विज",
+    "communication": "संचार",
+    "attendance": "उपस्थिति",
+    "performance": "प्रदर्शन",
+    "system": "सिस्टम"
+  },
+  "profile": {
+    "email": "ईमेल",
+    "contact": "संपर्क",
+    "department": "विभाग",
+    "students": "छात्र",
+    "close": "बंद करें"
+  },
+  "time": {
+    "minutesAgo": "{{count}} मिनट पहले",
+    "minutesAgo_plural": "{{count}} मिनट पहले",
+    "hoursAgo": "{{count}} घंटे पहले",
+    "hoursAgo_plural": "{{count}} घंटे पहले",
+    "daysAgo": "{{count}} दिन पहले",
+    "daysAgo_plural": "{{count}} दिन पहले"
+  }
 }
+  
+
+
+
+
+
+ 
+
 

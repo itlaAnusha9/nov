@@ -1369,13 +1369,162 @@
     "trackProgress": "விரிவான பகுப்பாய்வுகள் மற்றும் நுண்ணறிவுகளுடன் உங்கள் முன்னேற்றத்தைக் கண்காணிக்கவும்"
   },
   "readyToExcel": "உங்கள் படிப்பில் சிறப்பாக செயல்பட தயாரா?",
-  "joinStudents": "ஏற்கனவே தங்கள் தரங்களை மேம்படுத்தும் ஆயிரக்கணக்கான மாணவர்களுடன் சேரவும்"
+  "joinStudents": "ஏற்கனவே தங்கள் தரங்களை மேம்படுத்தும் ஆயிரக்கணக்கான மாணவர்களுடன் சேரவும்",
 
 
 
 
 
+
+  "sidebar": {
+    "title": "ஆசிரியர் டாஷ்போர்டு",
+    "menu": {
+      "dashboard": "டாஷ்போர்டு",
+      "daily": "தினசரி வருகை",
+      "monthly": "வருகை அறிக்கை",
+      "userlist": "பயனர் பட்டியல்",
+      "students": "மாணவர் விவரங்கள்",
+      "parents": "பெற்றோர் விவரங்கள்",
+      "results": "மாணவர் முடிவுகள்"
+    },
+    "user": {
+      "name": "ஆசிரியர்",
+      "role": "நிர்வாகி",
+      "account": "ஆசிரியர் கணக்கு"
+    },
+    "time": {
+      "format": "ta-IN"
+    }
+  },
+
+  
 
   
  
+
+
+  "parentdashboard": {
+    "greeting": {
+      "morning": "காலை வணக்கம்",
+      "afternoon": "மதிய வணக்கம்",
+      "evening": "மாலை வணக்கம்"
+    },
+    "welcome": "உங்கள் டாஷ்போர்டிற்கு வரவேற்கிறோம்"
+  },
+  "notifications": {
+    "newAssignment": "புதிய பணி",
+    "assignmentMessage": "கணித பணி வெளியிடப்பட்டது",
+    "progressReport": "முன்னேற்ற அறிக்கை",
+    "progressMessage": "வாராந்திர முன்னேற்ற அறிக்கை கிடைக்கிறது",
+    "parentMeeting": "பெற்றோர் கூட்டம்",
+    "meetingMessage": "திட்டமிடப்பட்ட பெற்றோர்-ஆசிரியர் கூட்டம்",
+    "attendance": "வருகை எச்சரிக்கை",
+    "attendanceMessage": "மாணவர் வருகை குறிக்கப்பட்டது",
+    "hoursAgo": "{{count}} மணி நேரத்திற்கு முன்பு",
+    "hoursAgo_plural": "{{count}} மணி நேரத்திற்கு முன்பு",
+    "daysAgo": "{{count}} நாளுக்கு முன்பு",
+    "daysAgo_plural": "{{count}} நாட்களுக்கு முன்பு"
+  },
+  "common": {
+    "searchPlaceholder": "செயல்பாடுகளைத் தேடுங்கள்...",
+    "language": "மொழி",
+    "notifications": "அறிவிப்புகள்",
+    "settings": "அமைப்புகள்",
+    "clearAll": "அனைத்தையும் அழி",
+    "noNotifications": "அறிவிப்புகள் இல்லை",
+    "theme": "தீம்",
+    "darkMode": "இருண்ட முறை",
+    "lightMode": "வெளிர் முறை",
+    "close": "மூடு",
+    "role": "பங்கு: ஆசிரியர்",
+    "viewAll": "அனைத்தையும் காட்டு",
+    "viewDetailedResults": "விரிவான முடிவுகளைக் காண்க",
+    "viewAllActivities": "அனைத்து செயல்பாடுகளையும் காண்க",
+    "viewAllMessages": "அனைத்து செய்திகளையும் காண்க",
+    "new": "புதிய",
+    "score": "மதிப்பெண்",
+    "highPriority": "உயர் முன்னுரிமை",
+    "noResults": "\"{{term}}\" உடன் பொருந்தும் செயல்பாடுகள் இல்லை"
+  },
+  "dashboard": {
+    "title": "டாஷ்போர்ட்",
+    "totalStudents": "மொத்த மாணவர்கள்",
+    "activeStudents": "செயலில்",
+    "parentsConnected": "இணைக்கப்பட்ட பெற்றோர்கள்",
+    "allParentsLinked": "அனைத்து பெற்றோர்களும் இணைக்கப்பட்டுள்ளனர்",
+    "avgPerformance": "சராசரி செயல்திறன்",
+    "classAverage": "வகுப்பு சராசரி",
+    "attendanceRate": "வருகை விகிதம்",
+    "thisMonth": "இந்த மாதம்",
+    "assessmentAnalytics": "மதிப்பீட்டு பகுப்பாய்வு",
+    "performanceDistribution": "செயல்திறன் விநியோகம்",
+    "subjectWisePerformance": "பாட வாரியான செயல்திறன்",
+    "assessmentTypes": "மதிப்பீட்டு வகைகள்",
+    "studentProgressTrend": "மாணவர் முன்னேற்றப் போக்கு",
+    "quickStatistics": "விரைவான புள்ளிவிவரங்கள்",
+    "thisWeek": "இந்த வாரம்",
+    "quizCompleted": "வினாடி வினா முடிந்தது",
+    "mockTests": "பயிற்சி தேர்வுகள்",
+    "assignments": "பணிகள்",
+    "pendingReviews": "நிலுவையில் உள்ள மதிப்பீடுகள்",
+    "latestAssessments": "சமீபத்திய மதிப்பீடுகள்",
+    "recent": "சமீபத்திய",
+    "average": "சராசரி",
+    "completed": "முடிந்தது",
+    "recentActivities": "சமீபத்திய செயல்பாடுகள்",
+    "live": "நேரடி",
+    "filtered": "வடிகட்டப்பட்டது: {{count}}",
+    "communicationOverview": "தொடர்பு கண்ணோட்டம்",
+    "studentMessages": "மாணவர் செய்திகள்",
+    "parentMessages": "பெற்றோர் செய்திகள்",
+    "meetingRequests": "கூட்டக் கோரிக்கைகள்",
+    "quickActions": "விரைவான செயல்கள்",
+    "createQuiz": "வினாடி வினா உருவாக்கு",
+    "viewReports": "அறிக்கைகளைக் காண்க",
+    "sendAnnouncement": "அறிவிப்பை அனுப்பு",
+    "markAttendance": "வருகை குறிக்கவும்"
+  },
+  "performance": {
+    "excellent": "சிறந்த (90-100%)",
+    "good": "நல்ல (80-89%)",
+    "average": "சராசரி (70-79%)",
+    "needsImprovement": "மேம்பாடு தேவை",
+    "total": "மொத்தம்"
+  },
+  "subjects": {
+    "mathematics": "கணிதம்",
+    "physics": "இயற்பியல்",
+    "chemistry": "வேதியியல்",
+    "biology": "உயிரியல்",
+    "computerScience": "கணினி அறிவியல்",
+    "english": "ஆங்கிலம்"
+  },
+  "assessmentTypes": {
+    "quizzes": "வினாடி வினாக்கள்",
+    "mockTests": "பயிற்சி தேர்வுகள்",
+    "assignments": "பணிகள்",
+    "projects": "திட்டங்கள்"
+  },
+  "activityTypes": {
+    "quiz": "வினாடி வினா",
+    "communication": "தொடர்பு",
+    "attendance": "வருகை",
+    "performance": "செயல்திறன்",
+    "system": "கணினி"
+  },
+  "profile": {
+    "email": "மின்னஞ்சல்",
+    "contact": "தொடர்பு",
+    "department": "துறை",
+    "students": "மாணவர்கள்",
+    "close": "மூடு"
+  },
+  "time": {
+    "minutesAgo": "{{count}} நிமிடம் முன்பு",
+    "minutesAgo_plural": "{{count}} நிமிடங்கள் முன்பு",
+    "hoursAgo": "{{count}} மணி நேரம் முன்பு",
+    "hoursAgo_plural": "{{count}} மணி நேரம் முன்பு",
+    "daysAgo": "{{count}} நாள் முன்பு",
+    "daysAgo_plural": "{{count}} நாட்கள் முன்பு"
+  }
 }

@@ -1582,17 +1582,169 @@
     "trackProgress": "ಸಮಗ್ರ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಡೆಟಾದೊಂದಿಗೆ ನಿಮ್ಮ ಪ್ರಗತಿಯನ್ನು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡಿ"
   },
   "readyToExcel": "ನಿಮ್ಮ ಅಧ್ಯಯನದಲ್ಲಿ ಉತ್ತಮ ಫಲಿತಾಂಶಗಳನ್ನು ಸಾಧಿಸಲು ಸಿದ್ಧರಾಗಿದ್ದೀರಾ?",
-  "joinStudents": "NOVYAನೊಂದಿಗೆ ತಮ್ಮ ಗ್ರೇಡ್‌ಗಳನ್ನು ಸುಧಾರಿಸುತ್ತಿರುವ ಸಾವಿರಾರು ವಿದ್ಯಾರ್ಥಿಗಳೊಂದಿಗೆ ಸೇರಿ"
+  "joinStudents": "NOVYAನೊಂದಿಗೆ ತಮ್ಮ ಗ್ರೇಡ್‌ಗಳನ್ನು ಸುಧಾರಿಸುತ್ತಿರುವ ಸಾವಿರಾರು ವಿದ್ಯಾರ್ಥಿಗಳೊಂದಿಗೆ ಸೇರಿ",
 
 
 
   
 
 
+
+  "sidebar": {
+    "title": "ಶಿಕ್ಷಕ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+    "menu": {
+      "dashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+      "daily": "ದೈನಂದಿನ ಹಾಜರಾತಿ",
+      "monthly": "ಹಾಜರಾತಿ ವರದಿ",
+      "userlist": "ಬಳಕೆದಾರರ ಪಟ್ಟಿ",
+      "students": "ವಿದ್ಯಾರ್ಥಿ ವಿವರಗಳು",
+      "parents": "ಪೋಷಕರ ವಿವರಗಳು",
+      "results": "ವಿದ್ಯಾರ್ಥಿ ಫಲಿತಾಂಶಗಳು"
+    },
+    "user": {
+      "name": "ಶಿಕ್ಷಕ",
+      "role": "ನಿರ್ವಾಹಕ",
+      "account": "ಶಿಕ್ಷಕ ಖಾತೆ"
+    },
+    "time": {
+      "format": "kn-IN"
+    },
+    
+   
+    
+
+    
+  "parentdashboard": {
+    "greeting": {
+      "morning": "ಶುಭೋದಯ",
+      "afternoon": "ಶುಭ ಮಧ್ಯಾಹ್ನ",
+      "evening": "ಶುಭ ಸಂಜೆ"
+    },
+    "welcome": "ನಿಮ್ಮ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಸ್ವಾಗತ"
+  },
+  "notifications": {
+    "newAssignment": "ಹೊಸ ನಿಯೋಜನೆ",
+    "assignmentMessage": "ಗಣಿತ ನಿಯೋಜನೆ ಪೋಸ್ಟ್ ಮಾಡಲಾಗಿದೆ",
+    "progressReport": "ಪ್ರಗತಿ ವರದಿ",
+    "progressMessage": "ಸಾಪ್ತಾಹಿಕ ಪ್ರಗತಿ ವರದಿ ಲಭ್ಯವಿದೆ",
+    "parentMeeting": "ಪೋಷಕರ ಸಭೆ",
+    "meetingMessage": "ನಿಗದಿತ ಪೋಷಕ-ಶಿಕ್ಷಕ ಸಭೆ",
+    "attendance": "ಹಾಜರಾತಿ ಎಚ್ಚರಿಕೆ",
+    "attendanceMessage": "ವಿದ್ಯಾರ್ಥಿ ಹಾಜರಾತಿ ಗುರುತಿಸಲಾಗಿದೆ",
+    "hoursAgo": "{{count}} ಗಂಟೆ ಹಿಂದೆ",
+    "hoursAgo_plural": "{{count}} ಗಂಟೆಗಳ ಹಿಂದೆ",
+    "daysAgo": "{{count}} ದಿನ ಹಿಂದೆ",
+    "daysAgo_plural": "{{count}} ದಿನಗಳ ಹಿಂದೆ"
+  },
+  "common": {
+    "searchPlaceholder": "ಚಟುವಟಿಕೆಗಳನ್ನು ಹುಡುಕಿ...",
+    "language": "ಭಾಷೆ",
+    "notifications": "ಅಧಿಸೂಚನೆಗಳು",
+    "settings": "ಸೆಟ್ಟಿಂಗ್ಗಳು",
+    "clearAll": "ಎಲ್ಲಾ ತೆರವುಗೊಳಿಸಿ",
+    "noNotifications": "ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ",
+    "theme": "ಥೀಮ್",
+    "darkMode": "ಡಾರ್ಕ್ ಮೋಡ್",
+    "lightMode": "ಲೈಟ್ ಮೋಡ್",
+    "close": "ಮುಚ್ಚಿ",
+    "role": "ಪಾತ್ರ: ಶಿಕ್ಷಕ",
+    "viewAll": "ಎಲ್ಲಾ ವೀಕ್ಷಿಸಿ",
+    "viewDetailedResults": "ವಿವರವಾದ ಫಲಿತಾಂಶಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
+    "viewAllActivities": "ಎಲ್ಲಾ ಚಟುವಟಿಕೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
+    "viewAllMessages": "ಎಲ್ಲಾ ಸಂದೇಶಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
+    "new": "ಹೊಸ",
+    "score": "ಸ್ಕೋರ್",
+    "highPriority": "ಹೈ ಪ್ರಯೋರಿಟಿ",
+    "noResults": "\"{{term}}\" ಗೆ ಹೊಂದಾಣಿಕೆಯಾಗುವ ಚಟುವಟಿಕೆಗಳಿಲ್ಲ"
+  },
+  "dashboard": {
+    "title": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+    "totalStudents": "ಒಟ್ಟು ವಿದ್ಯಾರ್ಥಿಗಳು",
+    "activeStudents": "ಸಕ್ರಿಯ",
+    "parentsConnected": "ಸಂಪರ್ಕಗೊಂಡ ಪೋಷಕರು",
+    "allParentsLinked": "ಎಲ್ಲಾ ಪೋಷಕರು ಲಿಂಕ್ ಆಗಿದ್ದಾರೆ",
+    "avgPerformance": "ಸರಾಸರಿ ಕಾರ್ಯಕ್ಷಮತೆ",
+    "classAverage": "ವರ್ಗ ಸರಾಸರಿ",
+    "attendanceRate": "ಹಾಜರಾತಿ ದರ",
+    "thisMonth": "ಈ ತಿಂಗಳು",
+    "assessmentAnalytics": "ಮೌಲ್ಯಮಾಪನ ವಿಶ್ಲೇಷಣೆ",
+    "performanceDistribution": "ಕಾರ್ಯಕ್ಷಮತೆ ವಿತರಣೆ",
+    "subjectWisePerformance": "ವಿಷಯಾನುಸಾರ ಕಾರ್ಯಕ್ಷಮತೆ",
+    "assessmentTypes": "ಮೌಲ್ಯಮಾಪನ ಪ್ರಕಾರಗಳು",
+    "studentProgressTrend": "ವಿದ್ಯಾರ್ಥಿ ಪ್ರಗತಿ ಟ್ರೆಂಡ್",
+    "quickStatistics": "ತ್ವರಿತ ಅಂಕಿಅಂಶಗಳು",
+    "thisWeek": "ಈ ವಾರ",
+    "quizCompleted": "ಕ್ವಿಜ್ ಪೂರ್ಣಗೊಂಡಿದೆ",
+    "mockTests": "ಮಾಕ್ ಟೆಸ್ಟ್‌ಗಳು",
+    "assignments": "ನಿಯೋಜನೆಗಳು",
+    "pendingReviews": "ಬಾಕಿ ವಿಮರ್ಶೆಗಳು",
+    "latestAssessments": "ಇತ್ತೀಚಿನ ಮೌಲ್ಯಮಾಪನಗಳು",
+    "recent": "ಇತ್ತೀಚಿನ",
+    "average": "ಸರಾಸರಿ",
+    "completed": "ಪೂರ್ಣಗೊಂಡಿದೆ",
+    "recentActivities": "ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆಗಳು",
+    "live": "ಲೈವ್",
+    "filtered": "ಫಿಲ್ಟರ್ ಮಾಡಲಾಗಿದೆ: {{count}}",
+    "communicationOverview": "ಸಂವಹನ ಅವಲೋಕನ",
+    "studentMessages": "ವಿದ್ಯಾರ್ಥಿ ಸಂದೇಶಗಳು",
+    "parentMessages": "ಪೋಷಕರ ಸಂದೇಶಗಳು",
+    "meetingRequests": "ಸಭೆಯ ವಿನಂತಿಗಳು",
+    "quickActions": "ತ್ವರಿತ ಕ್ರಿಯೆಗಳು",
+    "createQuiz": "ಕ್ವಿಜ್ ರಚಿಸಿ",
+    "viewReports": "ವರದಿಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
+    "sendAnnouncement": "ಘೋಷಣೆಯನ್ನು ಕಳುಹಿಸಿ",
+    "markAttendance": "ಹಾಜರಾತಿ ಗುರುತಿಸಿ"
+  },
+  "performance": {
+    "excellent": "ಅತ್ಯುತ್ತಮ (90-100%)",
+    "good": "ಉತ್ತಮ (80-89%)",
+    "average": "ಸರಾಸರಿ (70-79%)",
+    "needsImprovement": "ಸುಧಾರಣೆ ಅಗತ್ಯ",
+    "total": "ಒಟ್ಟು"
+  },
+  "subjects": {
+    "mathematics": "ಗಣಿತ",
+    "physics": "ಭೌತಶಾಸ್ತ್ರ",
+    "chemistry": "ರಸಾಯನಶಾಸ್ತ್ರ",
+    "biology": "ಜೀವಶಾಸ್ತ್ರ",
+    "computerScience": "ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್",
+    "english": "ಇಂಗ್ಲಿಷ್"
+  },
+  "assessmentTypes": {
+    "quizzes": "ಕ್ವಿಜ್‌ಗಳು",
+    "mockTests": "ಮಾಕ್ ಟೆಸ್ಟ್‌ಗಳು",
+    "assignments": "ನಿಯೋಜನೆಗಳು",
+    "projects": "ಯೋಜನೆಗಳು"
+  },
+  "activityTypes": {
+    "quiz": "ಕ್ವಿಜ್",
+    "communication": "ಸಂವಹನ",
+    "attendance": "ಹಾಜರಾತಿ",
+    "performance": "ಕಾರ್ಯಕ್ಷಮತೆ",
+    "system": "ಸಿಸ್ಟಮ್"
+  },
+  "profile": {
+    "email": "ಇಮೇಲ್",
+    "contact": "ಸಂಪರ್ಕ",
+    "department": "ವಿಭಾಗ",
+    "students": "ವಿದ್ಯಾರ್ಥಿಗಳು",
+    "close": "ಮುಚ್ಚಿ"
+  },
+  "time": {
+    "minutesAgo": "{{count}} ನಿಮಿಷ ಹಿಂದೆ",
+    "minutesAgo_plural": "{{count}} ನಿಮಿಷಗಳ ಹಿಂದೆ",
+    "hoursAgo": "{{count}} ಗಂಟೆ ಹಿಂದೆ",
+    "hoursAgo_plural": "{{count}} ಗಂಟೆಗಳ ಹಿಂದೆ",
+    "daysAgo": "{{count}} ದಿನ ಹಿಂದೆ",
+    "daysAgo_plural": "{{count}} ದಿನಗಳ ಹಿಂದೆ"
+  }
+}
+  }
+  
 
   
 
 
  
-}
+
  

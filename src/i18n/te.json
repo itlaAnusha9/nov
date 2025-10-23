@@ -1603,13 +1603,159 @@
     "trackProgress": "సమగ్ర విశ్లేషణ మరియు డైనమిక్స్‌లతో మీ మెరుగుదలను పర్యవేక్షించండి"
   },
   "readyToExcel": "మీ అధ్యయనాలలో మంచి ఫలితాలు సాధించడానికి సిద్ధంగా ఉన్నారా?",
-  "joinStudents": "NOVYAతో ఇప్పటికే తమ గ్రేడ్‌లను మెరుగుపరుచుకుంటున్న వేలాది విద్యార్థులలో చేరండి"
+  "joinStudents": "NOVYAతో ఇప్పటికే తమ గ్రేడ్‌లను మెరుగుపరుచుకుంటున్న వేలాది విద్యార్థులలో చేరండి",
 
 
 
 
-
- 
   
+  "sidebar": {
+    "title": "టీచర్ డాష్‌బోర్డ్",
+    "menu": {
+      "dashboard": "డాష్‌బోర్డ్",
+      "daily": "దైనందిన హాజరు",
+      "monthly": "హాజరు నివేదిక",
+      "userlist": "వినియోగదారుల జాబితా",
+      "students": "విద్యార్థి వివరాలు",
+      "parents": "పేరెంట్స్ వివరాలు",
+      "results": "విద్యార్థి ఫలితాలు"
+    },
+    "user": {
+      "name": "టీచర్",
+      "role": "అడ్మినిస్ట్రేటర్",
+      "account": "టీచర్ అకౌంట్"
+    },
+    "time": {
+      "format": "te-IN"
+    }
+  },
 
+
+
+
+
+  "parentdashboard": {
+    "greeting": {
+      "morning": "శుభోదయం",
+      "afternoon": "శుభ మద్యాహ్నం",
+      "evening": "శుభ సాయంత్రం"
+    },
+    "welcome": "మీ డాష్బోర్డ్‌కు స్వాగతం"
+  },
+  "notifications": {
+    "newAssignment": "కొత్త అసైన్మెంట్",
+    "assignmentMessage": "గణిత అసైన్మెంట్ పోస్ట్ చేయబడింది",
+    "progressReport": "పురోగతి నివేదిక",
+    "progressMessage": "వారానికి పురోగతి నివేదిక అందుబాటులో ఉంది",
+    "parentMeeting": "పేరెంట్ మీటింగ్",
+    "meetingMessage": "నిర్ణయించబడిన పేరెంట్-టీచర్ మీటింగ్",
+    "attendance": "హాజరు హెచ్చరిక",
+    "attendanceMessage": "విద్యార్థి హాజరు గుర్తించబడింది",
+    "hoursAgo": "{{count}} గంట క్రితం",
+    "hoursAgo_plural": "{{count}} గంటల క్రితం",
+    "daysAgo": "{{count}} రోజు క్రితం",
+    "daysAgo_plural": "{{count}} రోజుల క్రితం"
+  },
+  "common": {
+    "searchPlaceholder": "కార్యకలాపాలను వెతకండి...",
+    "language": "భాష",
+    "notifications": "నోటిఫికేషన్లు",
+    "settings": "సెట్టింగ్స్",
+    "clearAll": "అన్ని తొలగించు",
+    "noNotifications": "నోటిఫికేషన్లు లేవు",
+    "theme": "థీమ్",
+    "darkMode": "డార్క్ మోడ్",
+    "lightMode": "లైట్ మోడ్",
+    "close": "మూసివేయి",
+    "role": "పాత్ర: ఉపాధ్యాయుడు",
+    "viewAll": "అన్ని చూడండి",
+    "viewDetailedResults": "వివరణాత్మక ఫలితాలను చూడండి",
+    "viewAllActivities": "అన్ని కార్యకలాపాలను చూడండి",
+    "viewAllMessages": "అన్ని సందేశాలను చూడండి",
+    "new": "కొత్త",
+    "score": "స్కోరు",
+    "highPriority": "హై ప్రయోరిటీ",
+    "noResults": "\"{{term}}\"కి సరిపోలే కార్యకలాపాలు లేవు"
+  },
+  "dashboard": {
+    "title": "డాష్బోర్డ్",
+    "totalStudents": "మొత్తం విద్యార్థులు",
+    "activeStudents": "యాక్టివ్",
+    "parentsConnected": "కనెక్ట్ అయిన పేరెంట్స్",
+    "allParentsLinked": "అన్ని పేరెంట్స్ లింక్ అయ్యారు",
+    "avgPerformance": "సగటు పనితీరు",
+    "classAverage": "తరగతి సగటు",
+    "attendanceRate": "హాజరు రేటు",
+    "thisMonth": "ఈ నెల",
+    "assessmentAnalytics": "అసెస్మెంట్ విశ్లేషణ",
+    "performanceDistribution": "పనితీరు పంపిణీ",
+    "subjectWisePerformance": "విషయాల వారీగా పనితీరు",
+    "assessmentTypes": "అసెస్మెంట్ రకాలు",
+    "studentProgressTrend": "విద్యార్థి పురోగతి ట్రెండ్",
+    "quickStatistics": "త్వరిత గణాంకాలు",
+    "thisWeek": "ఈ వారం",
+    "quizCompleted": "క్విజ్ పూర్తయింది",
+    "mockTests": "మోక్ టెస్టులు",
+    "assignments": "అసైన్మెంట్లు",
+    "pendingReviews": "పెండింగ్ రివ్యూలు",
+    "latestAssessments": "తాజా అసెస్మెంట్లు",
+    "recent": "తాజా",
+    "average": "సగటు",
+    "completed": "పూర్తయింది",
+    "recentActivities": "తాజా కార్యకలాపాలు",
+    "live": "లైవ్",
+    "filtered": "ఫిల్టర్ చేయబడింది: {{count}}",
+    "communicationOverview": "కమ్యూనికేషన్ అవలోకనం",
+    "studentMessages": "విద్యార్థి సందేశాలు",
+    "parentMessages": "పేరెంట్ సందేశాలు",
+    "meetingRequests": "మీటింగ్ అభ్యర్థనలు",
+    "quickActions": "త్వరిత చర్యలు",
+    "createQuiz": "క్విజ్ సృష్టించండి",
+    "viewReports": "నివేదికలను చూడండి",
+    "sendAnnouncement": "ప్రకటనను పంపండి",
+    "markAttendance": "హాజరు గుర్తించండి"
+  },
+  "performance": {
+    "excellent": "అద్భుతమైన (90-100%)",
+    "good": "మంచి (80-89%)",
+    "average": "సగటు (70-79%)",
+    "needsImprovement": "మెరుగు అవసరం",
+    "total": "మొత్తం"
+  },
+  "subjects": {
+    "mathematics": "గణితం",
+    "physics": "భౌతిక శాస్త్రం",
+    "chemistry": "రసాయన శాస్త్రం",
+    "biology": "జీవశాస్త్రం",
+    "computerScience": "కంప్యూటర్ సైన్స్",
+    "english": "ఇంగ్లీష్"
+  },
+  "assessmentTypes": {
+    "quizzes": "క్విజ్లు",
+    "mockTests": "మోక్ టెస్టులు",
+    "assignments": "అసైన్మెంట్లు",
+    "projects": "ప్రాజెక్టులు"
+  },
+  "activityTypes": {
+    "quiz": "క్విజ్",
+    "communication": "కమ్యూనికేషన్",
+    "attendance": "హాజరు",
+    "performance": "పనితీరు",
+    "system": "సిస్టమ్"
+  },
+  "profile": {
+    "email": "ఇమెయిల్",
+    "contact": "సంప్రదింపు",
+    "department": "విభాగం",
+    "students": "విద్యార్థులు",
+    "close": "మూసివేయి"
+  },
+  "time": {
+    "minutesAgo": "{{count}} నిమిషం క్రితం",
+    "minutesAgo_plural": "{{count}} నిమిషాల క్రితం",
+    "hoursAgo": "{{count}} గంట క్రితం",
+    "hoursAgo_plural": "{{count}} గంటల క్రితం",
+    "daysAgo": "{{count}} రోజు క్రితం",
+    "daysAgo_plural": "{{count}} రోజుల క్రితం"
+  }
 }

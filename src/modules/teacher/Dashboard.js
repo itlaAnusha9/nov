@@ -1,5 +1,871 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { studentService } from './StudentDetails';
+import { useTranslation } from 'react-i18next';
+import {
+  FiBell,          
+  FiSettings,
+  FiGlobe,        
+  FiMenu,
+  FiX
+} from 'react-icons/fi';
+import { HiOutlineUserCircle } from 'react-icons/hi2';
+
+// HeaderBar Component
+const HeaderBar = ({ 
+  selectedSection, 
+  onMobileMenuToggle, 
+  sections,
+  darkMode,
+  onThemeToggle,
+  parentName,
+  onProfileClick,
+  currentTime,
+  searchTerm,
+  onSearchChange
+}) => {
+  const [notifications, setNotifications] = useState([]);
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  const [showLanguageDropdown, setShowLanguageDropdown] = useState(false);
+  const [unreadNotificationsCount, setUnreadNotificationsCount] = useState(0);
+  
+  const { t, i18n } = useTranslation();
+  const headerRef = useRef();
+
+  useEffect(() => {
+    const initialNotifications = [
+      { id: 1, title: t('notifications.newAssignment'), message: t('notifications.assignmentMessage'), time: t('notifications.hoursAgo', { count: 2 }), read: false },
+      { id: 2, title: t('notifications.progressReport'), message: t('notifications.progressMessage'), time: t('notifications.daysAgo', { count: 1 }), read: false },
+      { id: 3, title: t('notifications.parentMeeting'), message: t('notifications.meetingMessage'), time: t('notifications.daysAgo', { count: 2 }), read: false },
+      { id: 4, title: t('notifications.attendance'), message: t('notifications.attendanceMessage'), time: t('notifications.daysAgo', { count: 2 }), read: false },
+    ];
+    setNotifications(initialNotifications);
+    setUnreadNotificationsCount(initialNotifications.filter(n => !n.read).length);
+  }, [t, i18n.language]);
+
+  // Close dropdowns when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setShowNotifications(false);
+        setShowSettings(false);
+        setShowLanguageDropdown(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const formatTime = (date) => {
+    return date.toLocaleTimeString(i18n.language, {
+      hour12: true,
+      hour: 'numeric',
+      minute: '2-digit'
+    });
+  };
+
+  const getGreeting = () => {
+    const hour = currentTime.getHours();
+    if (hour < 12) return t('parentdashboard.greeting.morning');
+    if (hour < 17) return t('parentdashboard.greeting.afternoon');
+    return t('parentdashboard.greeting.evening');
+  };
+
+  const markNotificationAsRead = (id) => {
+    const updatedNotifications = notifications.map(notification =>
+      notification.id === id ? { ...notification, read: true } : notification
+    );
+    setNotifications(updatedNotifications);
+    setUnreadNotificationsCount(updatedNotifications.filter(n => !n.read).length);
+  };
+
+  const clearAllNotifications = () => {
+    setNotifications([]);
+    setUnreadNotificationsCount(0);
+  };
+
+  const languages = [
+    { code: 'en', name: 'English', nativeName: 'English' },
+    { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी' },
+    { code: 'te', name: 'Telugu', nativeName: 'తెలుగు' },
+    { code: 'ta', name: 'Tamil', nativeName: 'தமிழ்' },
+    { code: 'kn', name: 'Kannada', nativeName: 'ಕನ್ನಡ' },
+    { code: 'ml', name: 'Malayalam', nativeName: 'മലയാളം' }
+  ];
+
+  const changeLanguage = (lng) => {
+    i18n.changeLanguage(lng);
+    setShowLanguageDropdown(false);
+    localStorage.setItem('preferredLanguage', lng);
+  };
+
+  const handleDropdownToggle = (dropdownType) => {
+    // Close all other dropdowns
+    setShowNotifications(dropdownType === 'notifications' ? !showNotifications : false);
+    setShowSettings(dropdownType === 'settings' ? !showSettings : false);
+    setShowLanguageDropdown(dropdownType === 'language' ? !showLanguageDropdown : false);
+  };
+
+  const currentSection = sections?.find(s => s.key === selectedSection);
+  const sectionLabel = currentSection?.label || t('dashboard.title');
+
+  return (
+    <header className="top-header" ref={headerRef}>
+      <div className="header-left">
+        <button
+          className="mobile-menu-btn"
+          onClick={onMobileMenuToggle}
+        >
+          <FiMenu />
+        </button>
+        <div className="header-title">
+          <h1>{sectionLabel}</h1>
+          <p>{getGreeting()}! {t('parentdashboard.welcome')}</p>
+        </div>
+      </div>
+     
+      <div className="header-right">
+        {/* Search Bar */}
+        <div style={{
+          position: 'relative',
+          display: 'flex',
+          alignItems: 'center',
+          width: '280px'
+        }}>
+          <input
+            type="text"
+            placeholder={t('common.searchPlaceholder')}
+            value={searchTerm}
+            onChange={onSearchChange}
+            style={{
+              padding: '12px 40px 12px 16px',
+              border: `1px solid #e2e8f0`,
+              borderRadius: '8px',
+              fontSize: '14px',
+              width: '100%',
+              backgroundColor: '#ffffff',
+              boxSizing: 'border-box',
+              transition: 'border-color 0.2s ease, box-shadow 0.2s ease'
+            }}
+            onFocus={(e) => {
+              e.target.style.borderColor = '#2D5D7B';
+              e.target.style.boxShadow = '0 0 0 3px rgba(45, 93, 123, 0.1)';
+            }}
+            onBlur={(e) => {
+              e.target.style.borderColor = '#e2e8f0';
+              e.target.style.boxShadow = 'none';
+            }}
+          />
+          <span style={{
+            position: 'absolute',
+            right: '12px',
+            color: '#B0BEC5',
+            fontSize: '16px'
+          }}>🔍</span>
+        </div>
+
+        <div className="time-display">
+          <div className="current-time">{formatTime(currentTime)}</div>
+          <div className="current-date">
+            {currentTime.toLocaleDateString(i18n.language, { 
+              weekday: 'long', 
+              month: 'short', 
+              day: 'numeric' 
+            })}
+          </div>
+        </div>
+
+        <div className="header-actions">
+          {/* Language Selector */}
+          <div className="language-container">
+            <button
+              className="action-btn"
+              onClick={() => handleDropdownToggle('language')}
+              aria-label={t('common.language')}
+            >
+              <FiGlobe />
+            </button>
+
+            {showLanguageDropdown && (
+              <div className="language-dropdown">
+                <div className="dropdown-header">
+                  <h3>{t('common.language')}</h3>
+                  <button
+                    className="close-dropdown-btn"
+                    onClick={() => setShowLanguageDropdown(false)}
+                    aria-label={t('common.close')}
+                  >
+                    <FiX />
+                  </button>
+                </div>
+                <div className="language-options">
+                  {languages.map(lang => (
+                    <button
+                      key={lang.code}
+                      className={`language-option ${i18n.language === lang.code ? 'active' : ''}`}
+                      onClick={() => changeLanguage(lang.code)}
+                    >
+                      <span className="language-native">{lang.nativeName}</span>
+                      <span className="language-name">({lang.name})</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Notifications */}
+          <div className="notification-container">
+            <button
+              className="action-btn"
+              onClick={() => handleDropdownToggle('notifications')}
+              aria-label={t('common.notifications')}
+            >
+              <FiBell />
+              {unreadNotificationsCount > 0 && (
+                <span className="notification-badge">{unreadNotificationsCount}</span>
+              )}
+            </button>
+
+            {showNotifications && (
+              <div className="notification-dropdown">
+                <div className="dropdown-header">
+                  <h3>{t('common.notifications')}</h3>
+                  <div className="header-actions-right">
+                    <button
+                      className="clear-all-btn"
+                      onClick={clearAllNotifications}
+                    >
+                      {t('common.clearAll')}
+                    </button>
+                    <button
+                      className="close-dropdown-btn"
+                      onClick={() => setShowNotifications(false)}
+                      aria-label={t('common.close')}
+                    >
+                      <FiX />
+                    </button>
+                  </div>
+                </div>
+                <div className="notification-list">
+                  {notifications.length > 0 ? (
+                    notifications.map(notification => (
+                      <div
+                        key={notification.id}
+                        className={`notification-item ${notification.read ? 'read' : 'unread'}`}
+                        onClick={() => markNotificationAsRead(notification.id)}
+                      >
+                        <div className="notification-content">
+                          <h4>{notification.title}</h4>
+                          <p>{notification.message}</p>
+                          <span className="notification-time">{notification.time}</span>
+                        </div>
+                        {!notification.read && <div className="unread-dot"></div>}
+                      </div>
+                    ))
+                  ) : (
+                    <p className="no-notifications">{t('common.noNotifications')}</p>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+         
+          {/* Settings */}
+          <div className="settings-container">
+            <button
+              className="action-btn"
+              onClick={() => handleDropdownToggle('settings')}
+              aria-label={t('common.settings')}
+            >
+              <FiSettings />
+            </button>
+           
+            {showSettings && (
+              <div className="settings-dropdown">
+                <div className="dropdown-header">
+                  <h3>{t('common.settings')}</h3>
+                  <button
+                    className="close-dropdown-btn"
+                    onClick={() => setShowSettings(false)}
+                    aria-label={t('common.close')}
+                  >
+                    <FiX />
+                  </button>
+                </div>
+               
+                <div className="settings-option">
+                  <div className="settings-label">
+                    <span>{t('common.theme')}</span>
+                  </div>
+                  <div className="theme-toggle">
+                    <span>{darkMode ? t('common.darkMode') : t('common.lightMode')}</span>
+                    <label className="switch">
+                      <input
+                        type="checkbox"
+                        checked={darkMode}
+                        onChange={onThemeToggle}
+                      />
+                      <span className="slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+         
+          {/* User Profile */}
+          <div
+            className="user-profile"
+            onClick={onProfileClick}
+            role="button"
+            tabIndex={0}
+            onKeyPress={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                onProfileClick();
+              }
+            }}
+          >
+            <HiOutlineUserCircle className="profile-avatar" />
+            <div className="profile-info">
+              <span className="profile-name">{parentName}</span>
+              <span className="profile-role">{t('common.role')}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <style jsx>{`
+        .top-header {
+          background: #ffffff;
+          border-bottom: 1px solid #e2e8f0;
+          padding: 1.5rem 2rem;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          position: sticky;
+          top: 0;
+          z-index: 100;
+          backdrop-filter: blur(10px);
+        }
+
+        .dark-mode .top-header {
+          background: #1e293b;
+          border-bottom: 1px solid #334155;
+        }
+
+        .header-left {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+        }
+
+        .header-title h1 {
+          font-size: 1.75rem;
+          font-weight: 800;
+          margin: 0;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+
+        .header-title p {
+          font-size: 0.9rem;
+          color: #64748b;
+          margin: 0.25rem 0 0 0;
+        }
+
+        .dark-mode .header-title p {
+          color: #94a3b8;
+        }
+
+        .header-right {
+          display: flex;
+          align-items: center;
+          gap: 1.5rem;
+        }
+
+        .time-display {
+          text-align: right;
+          padding: 0.75rem 1rem;
+          background: #f8fafc;
+          border-radius: 12px;
+          border: 1px solid #e2e8f0;
+        }
+
+        .dark-mode .time-display {
+          background: #334155;
+          border: 1px solid #475569;
+        }
+
+        .current-time {
+          font-size: 1rem;
+          font-weight: 700;
+          color: #1e293b;
+        }
+
+        .dark-mode .current-time {
+          color: #e2e8f0;
+        }
+
+        .current-date {
+          font-size: 0.75rem;
+          color: #64748b;
+          margin-top: 2px;
+        }
+
+        .dark-mode .current-date {
+          color: #94a3b8;
+        }
+
+        .header-actions {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          position: relative;
+        }
+
+        .action-btn {
+          width: 42px;
+          height: 42px;
+          border-radius: 10px;
+          border: 1px solid #e2e8f0;
+          background: #ffffff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          position: relative;
+        }
+
+        .dark-mode .action-btn {
+          background: #334155;
+          border: 1px solid #475569;
+          color: #e2e8f0;
+        }
+
+        .action-btn:hover {
+          background: #f8fafc;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .action-btn:hover {
+          background: #475569;
+        }
+
+        .notification-badge {
+          position: absolute;
+          top: -6px;
+          right: -6px;
+          background: #ef4444;
+          color: white;
+          font-size: 0.7rem;
+          padding: 2px 6px;
+          border-radius: 10px;
+          font-weight: 600;
+        }
+
+        .user-profile {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          padding: 0.5rem 1rem;
+          background: #f8fafc;
+          border-radius: 12px;
+          border: 1px solid #e2e8f0;
+          cursor: pointer;
+        }
+
+        .dark-mode .user-profile {
+          background: #334155;
+          border: 1px solid #475569;
+        }
+
+        .profile-avatar {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+
+        .profile-name {
+          font-weight: 600;
+          font-size: 0.9rem;
+          display: block;
+          color: #1e293b;
+        }
+
+        .dark-mode .profile-name {
+          color: #e2e8f0;
+        }
+
+        .profile-role {
+          font-size: 0.75rem;
+          color: #64748b;
+        }
+
+        .dark-mode .profile-role {
+          color: #94a3b8;
+        }
+
+        /* Dropdown Styles */
+        .notification-container, .settings-container, .language-container {
+          position: relative;
+        }
+
+        .notification-dropdown, .settings-dropdown, .language-dropdown {
+          position: absolute;
+          top: 100%;
+          right: 0;
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-radius: 12px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+          z-index: 1000;
+          margin-top: 10px;
+        }
+
+        .notification-dropdown {
+          width: 320px;
+          padding: 1rem;
+        }
+
+        .settings-dropdown {
+          width: 280px;
+          padding: 1rem;
+        }
+
+        .language-dropdown {
+          width: 200px;
+          padding: 1rem;
+        }
+
+        .dark-mode .notification-dropdown,
+        .dark-mode .settings-dropdown,
+        .dark-mode .language-dropdown {
+          background: #1e293b;
+          border: 1px solid #334155;
+        }
+
+        .dropdown-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 1rem;
+          padding-bottom: 0.5rem;
+          border-bottom: 1px solid #e2e8f0;
+        }
+
+        .dark-mode .dropdown-header {
+          border-bottom: 1px solid #334155;
+        }
+
+        .header-actions-right {
+          display: flex;
+          gap: 0.5rem;
+          align-items: center;
+        }
+
+        .clear-all-btn {
+          background: transparent;
+          border: none;
+          color: #64748b;
+          font-size: 0.8rem;
+          cursor: pointer;
+          transition: color 0.2s ease;
+        }
+
+        .clear-all-btn:hover {
+          color: #1e293b;
+        }
+
+        .dark-mode .clear-all-btn:hover {
+          color: #e2e8f0;
+        }
+
+        .close-dropdown-btn {
+          background: transparent;
+          border: none;
+          cursor: pointer;
+          color: #64748b;
+          font-size: 1.2rem;
+          line-height: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0;
+          transition: color 0.2s ease;
+        }
+
+        .close-dropdown-btn:hover {
+          color: #1e293b;
+        }
+
+        .dark-mode .close-dropdown-btn:hover {
+          color: #e2e8f0;
+        }
+
+        .notification-list {
+          max-height: 300px;
+          overflow-y: auto;
+        }
+
+        .notification-item {
+          display: flex;
+          justify-content: space-between;
+          padding: 0.5rem 0;
+          border-bottom: 1px solid #e2e8f0;
+          cursor: pointer;
+          transition: background 0.2s ease;
+        }
+
+        .dark-mode .notification-item {
+          border-bottom: 1px solid #334155;
+        }
+
+        .notification-item:hover {
+          background: #f1f5f9;
+        }
+
+        .dark-mode .notification-item:hover {
+          background: #334155;
+        }
+
+        .notification-item.unread {
+          font-weight: 600;
+        }
+
+        .notification-content h4 {
+          margin: 0 0 0.2rem 0;
+          font-size: 0.9rem;
+        }
+
+        .notification-content p {
+          margin: 0 0 0.3rem 0;
+          font-size: 0.8rem;
+          color: #64748b;
+        }
+
+        .dark-mode .notification-content p {
+          color: #94a3b8;
+        }
+
+        .notification-time {
+          font-size: 0.7rem;
+          color: #94a3b8;
+        }
+
+        .dark-mode .notification-time {
+          color: #cbd5e1;
+        }
+
+        .unread-dot {
+          width: 10px;
+          height: 10px;
+          background: #ef4444;
+          border-radius: 50%;
+          align-self: center;
+          margin-left: 0.5rem;
+        }
+
+        .no-notifications {
+          text-align: center;
+          font-size: 0.85rem;
+          color: #64748b;
+          padding: 1rem 0;
+        }
+
+        .dark-mode .no-notifications {
+          color: #94a3b8;
+        }
+
+        .settings-option {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 1rem;
+        }
+
+        .settings-label {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-weight: 600;
+          color: #1e293b;
+        }
+
+        .dark-mode .settings-label {
+          color: #e2e8f0;
+        }
+
+        .theme-toggle {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          font-size: 0.85rem;
+          color: #64748b;
+        }
+
+        .dark-mode .theme-toggle {
+          color: #94a3b8;
+        }
+
+        .switch {
+          position: relative;
+          display: inline-block;
+          width: 40px;
+          height: 22px;
+        }
+
+        .switch input {
+          opacity: 0;
+          width: 0;
+          height: 0;
+        }
+
+        .slider {
+          position: absolute;
+          cursor: pointer;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background-color: #ccc;
+          transition: 0.4s;
+          border-radius: 22px;
+        }
+
+        .slider:before {
+          position: absolute;
+          content: "";
+          height: 18px;
+          width: 18px;
+          left: 2px;
+          bottom: 2px;
+          background-color: white;
+          transition: 0.4s;
+          border-radius: 50%;
+        }
+
+        input:checked + .slider {
+          background-color: #667eea;
+        }
+
+        input:checked + .slider:before {
+          transform: translateX(18px);
+        }
+
+        .language-options {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .language-option {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 0.75rem;
+          border: none;
+          background: transparent;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          text-align: left;
+          width: 100%;
+        }
+
+        .language-option:hover {
+          background: #f1f5f9;
+        }
+
+        .dark-mode .language-option:hover {
+          background: #334155;
+        }
+
+        .language-option.active {
+          background: #667eea;
+          color: white;
+        }
+
+        .language-native {
+          font-weight: 600;
+          font-size: 0.9rem;
+        }
+
+        .language-name {
+          font-size: 0.8rem;
+          opacity: 0.8;
+        }
+
+        .mobile-menu-btn {
+          background: #f1f5f9;
+          border: none;
+          width: 42px;
+          height: 42px;
+          border-radius: 10px;
+          display: none;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          color: #1e293b;
+          font-size: 1.2rem;
+        }
+
+        .dark-mode .mobile-menu-btn {
+          background: #334155;
+          color: #e2e8f0;
+        }
+
+        .mobile-menu-btn:hover {
+          background: #e2e8f0;
+          transform: scale(1.05);
+        }
+
+        .dark-mode .mobile-menu-btn:hover {
+          background: #475569;
+        }
+
+        @media (max-width: 768px) {
+          .top-header {
+            padding: 1rem;
+            flex-direction: column;
+            gap: 1rem;
+          }
+
+          .header-left, .header-right {
+            width: 100%;
+          }
+
+          .header-right {
+            justify-content: space-between;
+          }
+
+          .time-display {
+            display: none;
+          }
+
+          .mobile-menu-btn {
+            display: flex;
+          }
+
+          .user-profile .profile-info {
+            display: none;
+          }
+
+          .notification-dropdown, .settings-dropdown, .language-dropdown {
+            width: 280px;
+            right: -1rem;
+          }
+        }
+      `}</style>
+    </header>
+  );
+};
 
 // Color variables (unchanged)
 const colors = {
@@ -77,7 +943,10 @@ const BarChart = ({ data, title, color = colors.primary }) => {
   );
 };
 
+
+
 const PieChart = ({ data, title }) => {
+  const { t } = useTranslation(); // Add this line to get the translation function
   const total = data.reduce((sum, item) => sum + item.value, 0);
   let currentAngle = 0;
 
@@ -152,7 +1021,7 @@ const PieChart = ({ data, title }) => {
           <div style={{ 
             fontSize: '12px',
             color: colors.muted
-          }}>Total</div>
+          }}>{t('performance.total')}</div>
         </div>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -189,6 +1058,7 @@ const PieChart = ({ data, title }) => {
     </div>
   );
 };
+  
 
 const Dashboard = ({ onNavigateToAttendance }) => {
   const [stats, setStats] = useState({
@@ -212,7 +1082,13 @@ const Dashboard = ({ onNavigateToAttendance }) => {
 
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
-  const [currentTime, setCurrentTime] = useState('');
+  const [currentTime, setCurrentTime] = useState(new Date());
+  const [darkMode, setDarkMode] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showProfile, setShowProfile] = useState(false);
+
+  // Initialize i18n for translation
+  const { t, i18n } = useTranslation();
 
   useEffect(() => {
     loadDashboardData();
@@ -229,14 +1105,7 @@ const Dashboard = ({ onNavigateToAttendance }) => {
   }, []);
 
   const updateTime = () => {
-    const now = new Date();
-    const timeString = now.toLocaleTimeString('en-US', { 
-      hour: '2-digit', 
-      minute: '2-digit', 
-      second: '2-digit',
-      hour12: true 
-    });
-    setCurrentTime(timeString);
+    setCurrentTime(new Date());
   };
 
   const checkViewport = () => {
@@ -277,32 +1146,25 @@ const Dashboard = ({ onNavigateToAttendance }) => {
     });
 
     setQuickStats([
-      { label: 'Quiz Completed', value: '45', change: '+12%', trend: 'up' },
-      { label: 'Mock Tests', value: '23', change: '+5%', trend: 'up' },
-      { label: 'Assignments', value: '67', change: '+8%', trend: 'up' },
-      { label: 'Pending Reviews', value: '8', change: '-2%', trend: 'down' }
+      { label: t('dashboard.quizCompleted'), value: '45', change: '+12%', trend: 'up' },
+      { label: t('dashboard.mockTests'), value: '23', change: '+5%', trend: 'up' },
+      { label: t('dashboard.assignments'), value: '67', change: '+8%', trend: 'up' },
+      { label: t('dashboard.pendingReviews'), value: '8', change: '-2%', trend: 'down' }
     ]);
 
     setChartData({
       performanceDistribution: [
-        { label: 'Excellent (90-100%)', value: 8, color: colors.primary },
-        { label: 'Good (80-89%)', value: 12, color: colors.secondary },
-        { label: 'Average (70-79%)', value: 18, color: colors.info },
-        { label: 'Needs Improvement', value: 7, color: colors.accent }
+        { label: t('performance.excellent'), value: 8, color: colors.primary },
+        { label: t('performance.good'), value: 12, color: colors.secondary },
+        { label: t('performance.average'), value: 18, color: colors.info },
+        { label: t('performance.needsImprovement'), value: 7, color: colors.accent }
       ],
-      subjectPerformance: [
-        { label: 'Mathematics', value: 82 },
-        { label: 'Physics', value: 78 },
-        { label: 'Chemistry', value: 85 },
-        { label: 'Biology', value: 76 },
-        { label: 'Computer Science', value: 88 },
-        { label: 'English', value: 81 }
-      ],
+     
       assessmentTypes: [
-        { label: 'Quizzes', value: 45, color: colors.primary },
-        { label: 'Mock Tests', value: 23, color: colors.secondary },
-        { label: 'Assignments', value: 67, color: colors.info },
-        { label: 'Projects', value: 12, color: colors.accent }
+        { label: t('assessmentTypes.quizzes'), value: 45, color: colors.primary },
+        { label: t('assessmentTypes.mockTests'), value: 23, color: colors.secondary },
+        { label: t('assessmentTypes.assignments'), value: 67, color: colors.info },
+        { label: t('assessmentTypes.projects'), value: 12, color: colors.accent }
       ],
       studentProgress: [
         { label: 'Week 1', value: 65 },
@@ -318,36 +1180,36 @@ const Dashboard = ({ onNavigateToAttendance }) => {
       { 
         id: 1, 
         type: 'quiz', 
-        message: 'Mathematics quiz completed by John Smith', 
-        time: '10 minutes ago',
+        message: `${t('subjects.mathematics')} ${t('activityTypes.quiz')} ${t('dashboard.completed')} by John Smith`, 
+        time: t('time.minutesAgo', { count: 10 }),
         score: '85%'
       },
       { 
         id: 2, 
         type: 'communication', 
-        message: 'New message from Sarah Johnson\'s parent', 
-        time: '25 minutes ago',
+        message: `New message from Sarah Johnson's parent`, 
+        time: t('time.minutesAgo', { count: 25 }),
         priority: 'high'
       },
       { 
         id: 3, 
         type: 'attendance', 
         message: 'Michael Brown marked absent today', 
-        time: '1 hour ago',
+        time: t('time.hoursAgo', { count: 1 }),
         action: 'notify'
       },
       { 
         id: 4, 
         type: 'performance', 
-        message: 'Emily Davis improved in Physics mock test', 
-        time: '2 hours ago',
-        improvement: '+15%'
+        message: `Emily Davis improved in ${t('subjects.physics')} mock test`, 
+        time: t('time.hoursAgo', { count: 2 }),
+        improvement: '+15%' 
       },
       { 
         id: 5, 
         type: 'system', 
         message: 'Weekly performance report generated', 
-        time: '3 hours ago',
+        time: t('time.hoursAgo', { count: 3 }),
         action: 'view'
       }
     ]);
@@ -389,6 +1251,26 @@ const Dashboard = ({ onNavigateToAttendance }) => {
     }
   };
 
+  // Handle search change
+  const handleSearchChange = (e) => {
+    setSearchTerm(e.target.value);
+  };
+
+  // Handle theme toggle
+  const handleThemeToggle = (e) => {
+    setDarkMode(e.target.checked);
+  };
+
+  // Handle mobile menu toggle
+  const handleMobileMenuToggle = () => {
+    setMobileMenuOpen(!mobileMenuOpen);
+  };
+
+  // Handle profile click
+  const handleProfileClick = () => {
+    setShowProfile(true);
+  };
+
   // Responsive grid layouts with improved alignment
   const getMainStatsGrid = () => {
     if (isMobile) return '1fr';
@@ -413,847 +1295,839 @@ const Dashboard = ({ onNavigateToAttendance }) => {
     return 'repeat(2, 1fr)';
   };
 
+  const sections = [
+    { key: 'dashboard', label: t('dashboard.title') }
+  ];
+
   return (
-    <div style={{
-      padding: isMobile ? '16px' : '24px',
-      backgroundColor: colors.light,
+    <div className={`dashboard-container ${darkMode ? 'dark-mode' : ''}`} style={{
       minHeight: '100vh',
-      fontFamily: 'Arial, sans-serif',
-      width: '100%',
-      boxSizing: 'border-box'
+      backgroundColor: darkMode ? '#0f172a' : colors.light,
+      fontFamily: 'Arial, sans-serif'
     }}>
-      {/* Header Section */}
+      {/* Header Bar */}
+      <HeaderBar
+        selectedSection="dashboard"
+        onMobileMenuToggle={handleMobileMenuToggle}
+        sections={sections}
+        darkMode={darkMode}
+        onThemeToggle={handleThemeToggle}
+        parentName="Teacher"
+        onProfileClick={handleProfileClick}
+        currentTime={currentTime}
+        searchTerm={searchTerm}
+        onSearchChange={handleSearchChange}
+      />
+
+      {/* Main Dashboard Content */}
       <div style={{
-        display: 'flex',
-        flexDirection: isMobile ? 'column' : 'row',
-        justifyContent: 'space-between',
-        alignItems: isMobile ? 'stretch' : 'center',
-        marginBottom: '32px',
-        gap: '16px',
-        width: '100%'
-      }}>
-        <div style={{ 
-          flex: isMobile ? 'none' : 1,
-          marginBottom: isMobile ? '0' : '0'
-        }}>
-          <h1 style={{
-            margin: '0 0 8px 0',
-            color: colors.dark,
-            fontSize: isMobile ? '24px' : '28px',
-            fontWeight: '700',
-            lineHeight: '1.2'
-          }}>Teacher Dashboard</h1>
-          <p style={{
-            margin: 0,
-            color: colors.muted,
-            fontSize: isMobile ? '14px' : '16px',
-            lineHeight: '1.4'
-          }}>Welcome to Novya - Overview of your classroom activities</p>
-        </div>
-        <div style={{
-          display: 'flex',
-          flexDirection: isMobile ? 'column' : 'row',
-          alignItems: isMobile ? 'stretch' : 'center',
-          gap: '12px',
-          width: isMobile ? '100%' : 'auto',
-          flexShrink: 0
-        }}>
-          <div style={{
-            position: 'relative',
-            display: 'flex',
-            alignItems: 'center',
-            width: isMobile ? '100%' : '280px'
-          }}>
-            <input
-              type="text"
-              placeholder="Search activities..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              style={{
-                padding: '12px 40px 12px 16px',
-                border: `1px solid ${colors.borderColor}`,
-                borderRadius: '8px',
-                fontSize: '14px',
-                width: '100%',
-                backgroundColor: colors.white,
-                boxSizing: 'border-box',
-                transition: 'border-color 0.2s ease, box-shadow 0.2s ease'
-              }}
-              onFocus={(e) => {
-                e.target.style.borderColor = colors.primary;
-                e.target.style.boxShadow = `0 0 0 3px ${colors.primaryLight}`;
-              }}
-              onBlur={(e) => {
-                e.target.style.borderColor = colors.borderColor;
-                e.target.style.boxShadow = 'none';
-              }}
-            />
-            <span style={{
-              position: 'absolute',
-              right: '12px',
-              color: colors.muted,
-              fontSize: '16px'
-            }}>🔍</span>
-          </div>
-          <div style={{
-            display: 'flex',
-            gap: '8px',
-            width: isMobile ? '100%' : 'auto'
-          }}>
-            <button style={{
-              padding: '12px 20px',
-              backgroundColor: colors.primary,
-              color: colors.white,
-              border: 'none',
-              borderRadius: '8px',
-              fontSize: '14px',
-              fontWeight: '600',
-              cursor: 'pointer',
-              flex: isMobile ? 1 : 'none',
-              transition: 'all 0.2s ease',
-              minWidth: isMobile ? 'auto' : '140px'
-            }}
-            onMouseOver={(e) => {
-              e.target.style.backgroundColor = '#25567a';
-              e.target.style.transform = 'translateY(-1px)';
-              e.target.style.boxShadow = '0 4px 12px rgba(45, 93, 123, 0.3)';
-            }}
-            onMouseOut={(e) => {
-              e.target.style.backgroundColor = colors.primary;
-              e.target.style.transform = 'translateY(0)';
-              e.target.style.boxShadow = 'none';
-            }}
-            >Generate Report</button>
-            <button style={{
-              padding: '12px 20px',
-              backgroundColor: 'transparent',
-              color: colors.primary,
-              border: `1px solid ${colors.primary}`,
-              borderRadius: '8px',
-              fontSize: '14px',
-              fontWeight: '600',
-              cursor: 'pointer',
-              flex: isMobile ? 1 : 'none',
-              transition: 'all 0.2s ease',
-              minWidth: isMobile ? 'auto' : '120px'
-            }}
-            onMouseOver={(e) => {
-              e.target.style.backgroundColor = colors.primaryLight;
-              e.target.style.transform = 'translateY(-1px)';
-            }}
-            onMouseOut={(e) => {
-              e.target.style.backgroundColor = 'transparent';
-              e.target.style.transform = 'translateY(0)';
-            }}
-            >Settings</button>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Stats Cards */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: getMainStatsGrid(),
-        gap: '16px',
-        marginBottom: '32px',
-        width: '100%'
-      }}>
-        {[
-          { label: 'Total Students', value: stats.totalStudents, subtitle: `${stats.activeStudents} Active`, icon: '👨‍🎓', color: colors.primary },
-          { label: 'Parents Connected', value: stats.totalParents, subtitle: 'All parents linked', icon: '👨‍👩‍👧‍👦', color: colors.secondary },
-          { label: 'Avg Performance', value: `${stats.averagePerformance}%`, subtitle: 'Class average', icon: '📊', color: getPerformanceColor(stats.averagePerformance) },
-          { 
-            label: 'Attendance Rate', 
-            value: `${stats.attendanceRate}%`, 
-            subtitle: 'This month', 
-            icon: '✅', 
-            color: colors.accent,
-            clickable: true,
-            onClick: handleAttendanceRateClick
-          }
-        ].map((stat, index) => (
-          <div 
-            key={index} 
-            style={{
-              backgroundColor: colors.white,
-              padding: isMobile ? '20px' : '24px',
-              borderRadius: '12px',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '16px',
-              border: `1px solid ${colors.borderColor}`,
-              width: '100%',
-              boxSizing: 'border-box',
-              cursor: stat.clickable ? 'pointer' : 'default',
-              transition: 'all 0.3s ease',
-              height: '100%',
-              minHeight: '120px'
-            }}
-            onClick={stat.onClick}
-            onMouseOver={(e) => {
-              if (stat.clickable) {
-                e.currentTarget.style.transform = 'translateY(-4px)';
-                e.currentTarget.style.boxShadow = '0 8px 25px rgba(0,0,0,0.15)';
-              }
-            }}
-            onMouseOut={(e) => {
-              if (stat.clickable) {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
-              }
-            }}
-          >
-            <div style={{
-              width: isMobile ? '52px' : '60px',
-              height: isMobile ? '52px' : '60px',
-              borderRadius: '12px',
-              backgroundColor: `${stat.color}15`,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: isMobile ? '22px' : '24px',
-              flexShrink: 0
-            }}>{stat.icon}</div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <h3 style={{
-                margin: '0 0 8px 0',
-                fontSize: isMobile ? '13px' : '14px',
-                color: colors.muted,
-                fontWeight: '500',
-                lineHeight: '1.3'
-              }}>{stat.label}</h3>
-              <div style={{
-                fontSize: isMobile ? '24px' : '28px',
-                fontWeight: '700',
-                color: stat.color,
-                marginBottom: '4px',
-                lineHeight: '1.2'
-              }}>{stat.value}</div>
-              <div style={{
-                fontSize: isMobile ? '12px' : '13px',
-                color: colors.muted,
-                lineHeight: '1.3'
-              }}>{stat.subtitle}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Main Content Area */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: getMainLayoutGrid(),
-        gap: '24px',
-        width: '100%',
-        alignItems: 'flex-start'
-      }}>
-        {/* Left Column - Main Content */}
-        <div style={{ 
-          display: 'flex', 
-          flexDirection: 'column', 
-          gap: '24px',
-          minWidth: 0
-        }}>
-          {/* Assessment Charts Section */}
-          <div style={{ 
-            width: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '20px'
-          }}>
-            <h2 style={{
-              margin: 0,
-              color: colors.dark,
-              fontSize: isMobile ? '18px' : '20px',
-              fontWeight: '600'
-            }}>Assessment Analytics</h2>
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: getChartsGrid(),
-              gap: '20px',
-              width: '100%'
-            }}>
-              <PieChart 
-                data={chartData.performanceDistribution}
-                title="Performance Distribution"
-              />
-              <BarChart 
-                data={chartData.subjectPerformance}
-                title="Subject-wise Performance"
-              />
-              <PieChart 
-                data={chartData.assessmentTypes}
-                title="Assessment Types"
-              />
-              <BarChart 
-                data={chartData.studentProgress}
-                title="Student Progress Trend"
-                color={colors.secondary}
-              />
-            </div>
-          </div>
-
-          {/* Quick Stats */}
-          <div style={{
-            backgroundColor: colors.white,
-            borderRadius: '12px',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
-            padding: isMobile ? '20px' : '24px',
-            border: `1px solid ${colors.borderColor}`,
-            width: '100%',
-            boxSizing: 'border-box'
-          }}>
-            <div style={{
-              display: 'flex',
-              flexDirection: isMobile ? 'column' : 'row',
-              justifyContent: 'space-between',
-              alignItems: isMobile ? 'flex-start' : 'center',
-              marginBottom: '20px',
-              gap: isMobile ? '12px' : '0'
-            }}>
-              <h3 style={{
-                margin: 0,
-                color: colors.dark,
-                fontSize: isMobile ? '16px' : '18px',
-                fontWeight: '600'
-              }}>Quick Statistics</h3>
-              <span style={{
-                padding: '6px 12px',
-                backgroundColor: colors.primaryLight,
-                color: colors.primary,
-                borderRadius: '20px',
-                fontSize: '12px',
-                fontWeight: '600'
-              }}>This Week</span>
-            </div>
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: getQuickStatsGrid(),
-              gap: '16px',
-              width: '100%'
-            }}>
-              {quickStats.map((stat, index) => (
-                <div key={index} style={{
-                  textAlign: 'center',
-                  padding: '20px 16px',
-                  backgroundColor: colors.light,
-                  borderRadius: '8px',
-                  border: `1px solid ${colors.borderColor}`,
-                  width: '100%',
-                  boxSizing: 'border-box',
-                  transition: 'all 0.2s ease'
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = 'none';
-                }}
-                >
-                  <div style={{
-                    fontSize: isMobile ? '22px' : '24px',
-                    fontWeight: '700',
-                    color: colors.primary,
-                    marginBottom: '8px',
-                    lineHeight: '1.2'
-                  }}>{stat.value}</div>
-                  <div style={{
-                    fontSize: isMobile ? '13px' : '14px',
-                    color: colors.dark,
-                    marginBottom: '6px',
-                    fontWeight: '500',
-                    lineHeight: '1.3'
-                  }}>{stat.label}</div>
-                  <div style={{
-                    fontSize: '12px',
-                    color: stat.trend === 'up' ? colors.success : colors.danger,
-                    fontWeight: '600'
-                  }}>
-                    {getTrendIcon(stat.trend)} {stat.change}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Latest Assessments */}
-          <div style={{
-            backgroundColor: colors.white,
-            borderRadius: '12px',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
-            padding: isMobile ? '20px' : '24px',
-            border: `1px solid ${colors.borderColor}`,
-            width: '100%',
-            boxSizing: 'border-box'
-          }}>
-            <div style={{
-              display: 'flex',
-              flexDirection: isMobile ? 'column' : 'row',
-              justifyContent: 'space-between',
-              alignItems: isMobile ? 'flex-start' : 'center',
-              marginBottom: '20px',
-              gap: isMobile ? '12px' : '0'
-            }}>
-              <h3 style={{
-                margin: 0,
-                color: colors.dark,
-                fontSize: isMobile ? '16px' : '18px',
-                fontWeight: '600'
-              }}>Latest Assessments</h3>
-              <span style={{
-                padding: '6px 12px',
-                backgroundColor: colors.primaryLight,
-                color: colors.primary,
-                borderRadius: '20px',
-                fontSize: '12px',
-                fontWeight: '600'
-              }}>Recent</span>
-            </div>
-            <div style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '12px',
-              marginBottom: '20px',
-              width: '100%'
-            }}>
-              {[
-                { type: 'Mathematics Quiz', avg: '78%', completion: '45/50 completed', color: colors.primary },
-                { type: 'Physics Mock Test', avg: '82%', completion: '38/50 completed', color: colors.secondary },
-                { type: 'Chemistry Assignment', avg: '85%', completion: '42/50 completed', color: colors.info }
-              ].map((assessment, index) => (
-                <div key={index} style={{
-                  padding: '16px',
-                  backgroundColor: colors.light,
-                  borderRadius: '8px',
-                  border: `1px solid ${colors.borderColor}`,
-                  width: '100%',
-                  boxSizing: 'border-box',
-                  transition: 'all 0.2s ease'
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.transform = 'translateX(4px)';
-                  e.currentTarget.style.borderLeftColor = assessment.color;
-                  e.currentTarget.style.borderLeftWidth = '4px';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.transform = 'translateX(0)';
-                  e.currentTarget.style.borderLeftColor = colors.borderColor;
-                  e.currentTarget.style.borderLeftWidth = '1px';
-                }}
-                >
-                  <div style={{
-                    fontSize: isMobile ? '14px' : '15px',
-                    fontWeight: '600',
-                    color: colors.dark,
-                    marginBottom: '6px',
-                    lineHeight: '1.3'
-                  }}>{assessment.type}</div>
-                  <div style={{
-                    display: 'flex',
-                    flexDirection: isMobile ? 'column' : 'row',
-                    justifyContent: 'space-between',
-                    alignItems: isMobile ? 'flex-start' : 'center',
-                    gap: isMobile ? '6px' : '0'
-                  }}>
-                    <span style={{
-                      fontSize: '13px',
-                      color: assessment.color,
-                      fontWeight: '600'
-                    }}>Avg: {assessment.avg}</span>
-                    <span style={{
-                      fontSize: '13px',
-                      color: colors.muted
-                    }}>{assessment.completion}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <button style={{
-              width: '100%',
-              padding: '14px',
-              backgroundColor: 'transparent',
-              color: colors.primary,
-              border: `1px solid ${colors.primary}`,
-              borderRadius: '8px',
-              fontSize: '14px',
-              fontWeight: '600',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease'
-            }}
-            onMouseOver={(e) => {
-              e.target.style.backgroundColor = colors.primaryLight;
-              e.target.style.transform = 'translateY(-1px)';
-            }}
-            onMouseOut={(e) => {
-              e.target.style.backgroundColor = 'transparent';
-              e.target.style.transform = 'translateY(0)';
-            }}
-            >View Detailed Results</button>
-          </div>
-        </div>
-
-        {/* Right Column - Sidebar */}
-        <div style={{ 
-          display: 'flex', 
-          flexDirection: 'column', 
-          gap: '24px',
-          width: '100%',
-          minWidth: 0
-        }}>
-          {/* Recent Activities */}
-          <div style={{
-            backgroundColor: colors.white,
-            borderRadius: '12px',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
-            padding: isMobile ? '20px' : '24px',
-            border: `1px solid ${colors.borderColor}`,
-            width: '100%',
-            boxSizing: 'border-box'
-          }}>
-            <div style={{
-              display: 'flex',
-              flexDirection: isMobile ? 'column' : 'row',
-              justifyContent: 'space-between',
-              alignItems: isMobile ? 'flex-start' : 'center',
-              marginBottom: '20px',
-              gap: isMobile ? '12px' : '0'
-            }}>
-              <h3 style={{
-                margin: 0,
-                color: colors.dark,
-                fontSize: isMobile ? '16px' : '18px',
-                fontWeight: '600'
-              }}>Recent Activities</h3>
-              <span style={{
-                padding: '6px 12px',
-                backgroundColor: colors.primaryLight,
-                color: colors.primary,
-                borderRadius: '20px',
-                fontSize: '12px',
-                fontWeight: '600'
-              }}>
-                {searchTerm ? `Filtered: ${filteredActivities.length}` : 'Live'}
-              </span>
-            </div>
-            <div style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '12px',
-              marginBottom: '20px',
-              maxHeight: isMobile ? '300px' : '500px',
-              overflowY: 'auto',
-              width: '100%'
-            }}>
-              {filteredActivities.map(activity => (
-                <div key={activity.id} style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '12px',
-                  padding: '16px',
-                  backgroundColor: colors.light,
-                  borderRadius: '8px',
-                  border: `1px solid ${colors.borderColor}`,
-                  width: '100%',
-                  boxSizing: 'border-box',
-                  transition: 'all 0.2s ease'
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = 'none';
-                }}
-                >
-                  <div style={{
-                    width: isMobile ? '32px' : '36px',
-                    height: isMobile ? '32px' : '36px',
-                    borderRadius: '8px',
-                    backgroundColor: colors.primaryLight,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: isMobile ? '14px' : '16px',
-                    flexShrink: 0
-                  }}>
-                    {getActivityIcon(activity.type)}
-                  </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{
-                      fontSize: isMobile ? '14px' : '15px',
-                      color: colors.dark,
-                      marginBottom: '6px',
-                      lineHeight: '1.4',
-                      wordWrap: 'break-word'
-                    }}>{activity.message}</div>
-                    <div style={{
-                      display: 'flex',
-                      flexDirection: isMobile ? 'column' : 'row',
-                      alignItems: isMobile ? 'flex-start' : 'center',
-                      gap: isMobile ? '4px' : '12px',
-                      flexWrap: 'wrap'
-                    }}>
-                      <span style={{
-                        fontSize: '13px',
-                        color: colors.muted
-                      }}>{activity.time}</span>
-                      {activity.score && (
-                        <span style={{
-                          fontSize: '13px',
-                          color: colors.primary,
-                          fontWeight: '600'
-                        }}>Score: {activity.score}</span>
-                      )}
-                      {activity.improvement && (
-                        <span style={{
-                          fontSize: '13px',
-                          color: colors.success,
-                          fontWeight: '600'
-                        }}>{activity.improvement}</span>
-                      )}
-                      {activity.priority === 'high' && (
-                        <span style={{
-                          padding: '3px 10px',
-                          backgroundColor: colors.accentLight,
-                          color: colors.accent,
-                          borderRadius: '12px',
-                          fontSize: '11px',
-                          fontWeight: '600'
-                        }}>High Priority</span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              ))}
-              {filteredActivities.length === 0 && searchTerm && (
-                <div style={{
-                  textAlign: 'center',
-                  padding: '40px 20px',
-                  color: colors.muted,
-                  width: '100%'
-                }}>
-                  <p style={{ margin: 0, fontSize: '14px' }}>No activities found matching "{searchTerm}"</p>
-                </div>
-              )}
-            </div>
-            <button style={{
-              width: '100%',
-              padding: '14px',
-              backgroundColor: 'transparent',
-              color: colors.primary,
-              border: `1px solid ${colors.primary}`,
-              borderRadius: '8px',
-              fontSize: '14px',
-              fontWeight: '600',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease'
-            }}
-            onMouseOver={(e) => {
-              e.target.style.backgroundColor = colors.primaryLight;
-              e.target.style.transform = 'translateY(-1px)';
-            }}
-            onMouseOut={(e) => {
-              e.target.style.backgroundColor = 'transparent';
-              e.target.style.transform = 'translateY(0)';
-            }}
-            >View All Activities</button>
-          </div>
-
-          {/* Communication Overview */}
-          <div style={{
-            backgroundColor: colors.white,
-            borderRadius: '12px',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
-            padding: isMobile ? '20px' : '24px',
-            border: `1px solid ${colors.borderColor}`,
-            width: '100%',
-            boxSizing: 'border-box'
-          }}>
-            <div style={{
-              display: 'flex',
-              flexDirection: isMobile ? 'column' : 'row',
-              justifyContent: 'space-between',
-              alignItems: isMobile ? 'flex-start' : 'center',
-              marginBottom: '20px',
-              gap: isMobile ? '12px' : '0'
-            }}>
-              <h3 style={{
-                margin: 0,
-                color: colors.dark,
-                fontSize: isMobile ? '16px' : '18px',
-                fontWeight: '600'
-              }}>Communication Overview</h3>
-              <span style={{
-                padding: '6px 12px',
-                backgroundColor: colors.accentLight,
-                color: colors.accent,
-                borderRadius: '20px',
-                fontSize: '12px',
-                fontWeight: '600'
-              }}>{stats.pendingCommunications} New</span>
-            </div>
-            <div style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '16px',
-              marginBottom: '20px',
-              width: '100%'
-            }}>
-              {[
-                { icon: '💬', count: '24', label: 'Student Messages', color: colors.primary },
-                { icon: '👨‍👩‍👧‍👦', count: '18', label: 'Parent Messages', color: colors.secondary },
-                { icon: '📋', count: '7', label: 'Meeting Requests', color: colors.accent }
-              ].map((comm, index) => (
-                <div key={index} style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '16px',
-                  padding: '16px',
-                  backgroundColor: colors.light,
-                  borderRadius: '8px',
-                  border: `1px solid ${colors.borderColor}`,
-                  width: '100%',
-                  boxSizing: 'border-box',
-                  transition: 'all 0.2s ease'
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = 'none';
-                }}
-                >
-                  <div style={{
-                    width: isMobile ? '44px' : '48px',
-                    height: isMobile ? '44px' : '48px',
-                    borderRadius: '10px',
-                    backgroundColor: `${comm.color}15`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: isMobile ? '18px' : '20px',
-                    flexShrink: 0
-                  }}>{comm.icon}</div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{
-                      fontSize: isMobile ? '18px' : '20px',
-                      fontWeight: '700',
-                      color: comm.color,
-                      marginBottom: '4px',
-                      lineHeight: '1.2'
-                    }}>{comm.count}</div>
-                    <div style={{
-                      fontSize: isMobile ? '12px' : '13px',
-                      color: colors.muted,
-                      lineHeight: '1.3'
-                    }}>{comm.label}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <button style={{
-              width: '100%',
-              padding: '14px',
-              backgroundColor: 'transparent',
-              color: colors.primary,
-              border: `1px solid ${colors.primary}`,
-              borderRadius: '8px',
-              fontSize: '14px',
-              fontWeight: '600',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease'
-            }}
-            onMouseOver={(e) => {
-              e.target.style.backgroundColor = colors.primaryLight;
-              e.target.style.transform = 'translateY(-1px)';
-            }}
-            onMouseOut={(e) => {
-              e.target.style.backgroundColor = 'transparent';
-              e.target.style.transform = 'translateY(0)';
-            }}
-            >View All Messages</button>
-          </div>
-        </div>
-      </div>
-
-      {/* Quick Actions */}
-      <div style={{ 
-        marginTop: '32px', 
+        padding: isMobile ? '16px' : '24px',
+        backgroundColor: darkMode ? '#0f172a' : colors.light,
+        minHeight: 'calc(100vh - 80px)',
         width: '100%',
         boxSizing: 'border-box'
       }}>
-        <h3 style={{
-          margin: '0 0 20px 0',
-          color: colors.dark,
-          fontSize: isMobile ? '18px' : '20px',
-          fontWeight: '600'
-        }}>Quick Actions</h3>
+        {/* Main Stats Cards */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(auto-fit, minmax(200px, 1fr))',
+          gridTemplateColumns: getMainStatsGrid(),
           gap: '16px',
+          marginBottom: '32px',
           width: '100%'
         }}>
           {[
-            { icon: '📝', label: 'Create Quiz', color: colors.primary },
-            { icon: '📊', label: 'View Reports', color: colors.secondary },
-            { icon: '💬', label: 'Send Announcement', color: colors.info },
-            { icon: '👥', label: 'Mark Attendance', color: colors.accent }
-          ].map((action, index) => (
-            <button key={index} style={{
-              padding: isMobile ? '20px 16px' : '24px 20px',
-              backgroundColor: colors.white,
-              border: `2px solid ${action.color}`,
-              borderRadius: '12px',
-              cursor: 'pointer',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: '12px',
-              transition: 'all 0.3s ease',
-              width: '100%',
-              boxSizing: 'border-box',
-              minHeight: '120px'
-            }}
-            onMouseOver={(e) => {
-              e.currentTarget.style.transform = 'translateY(-4px)';
-              e.currentTarget.style.boxShadow = `0 8px 25px ${action.color}30`;
-              e.currentTarget.style.backgroundColor = `${action.color}08`;
-            }}
-            onMouseOut={(e) => {
-              e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.boxShadow = 'none';
-              e.currentTarget.style.backgroundColor = colors.white;
-            }}
+            { label: t('dashboard.totalStudents'), value: stats.totalStudents, subtitle: `${stats.activeStudents} ${t('dashboard.activeStudents')}`, icon: '👨‍🎓', color: colors.primary },
+            { label: t('dashboard.parentsConnected'), value: stats.totalParents, subtitle: t('dashboard.allParentsLinked'), icon: '👨‍👩‍👧‍👦', color: colors.secondary },
+            { label: t('dashboard.avgPerformance'), value: `${stats.averagePerformance}%`, subtitle: t('dashboard.classAverage'), icon: '📊', color: getPerformanceColor(stats.averagePerformance) },
+            { 
+              label: t('dashboard.attendanceRate'), 
+              value: `${stats.attendanceRate}%`, 
+              subtitle: t('dashboard.thisMonth'), 
+              icon: '✅', 
+              color: colors.accent,
+              clickable: true,
+              onClick: handleAttendanceRateClick
+            }
+          ].map((stat, index) => (
+            <div 
+              key={index} 
+              style={{
+                backgroundColor: darkMode ? '#1e293b' : colors.white,
+                padding: isMobile ? '20px' : '24px',
+                borderRadius: '12px',
+                boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '16px',
+                border: `1px solid ${darkMode ? '#334155' : colors.borderColor}`,
+                width: '100%',
+                boxSizing: 'border-box',
+                cursor: stat.clickable ? 'pointer' : 'default',
+                transition: 'all 0.3s ease',
+                height: '100%',
+                minHeight: '120px'
+              }}
+              onClick={stat.onClick}
+              onMouseOver={(e) => {
+                if (stat.clickable) {
+                  e.currentTarget.style.transform = 'translateY(-4px)';
+                  e.currentTarget.style.boxShadow = '0 8px 25px rgba(0,0,0,0.15)';
+                }
+              }}
+              onMouseOut={(e) => {
+                if (stat.clickable) {
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
+                }
+              }}
             >
               <div style={{
-                width: isMobile ? '44px' : '52px',
-                height: isMobile ? '44px' : '52px',
-                borderRadius: '10px',
-                backgroundColor: `${action.color}15`,
+                width: isMobile ? '52px' : '60px',
+                height: isMobile ? '52px' : '60px',
+                borderRadius: '12px',
+                backgroundColor: `${stat.color}15`,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: isMobile ? '20px' : '22px',
-                transition: 'all 0.3s ease'
-              }}>{action.icon}</div>
-              <span style={{
-                fontSize: isMobile ? '13px' : '14px',
-                fontWeight: '600',
-                color: colors.dark,
-                textAlign: 'center',
-                lineHeight: '1.3'
-              }}>{action.label}</span>
-            </button>
+                fontSize: isMobile ? '22px' : '24px',
+                flexShrink: 0
+              }}>{stat.icon}</div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <h3 style={{
+                  margin: '0 0 8px 0',
+                  fontSize: isMobile ? '13px' : '14px',
+                  color: darkMode ? '#94a3b8' : colors.muted,
+                  fontWeight: '500',
+                  lineHeight: '1.3'
+                }}>{stat.label}</h3>
+                <div style={{
+                  fontSize: isMobile ? '24px' : '28px',
+                  fontWeight: '700',
+                  color: stat.color,
+                  marginBottom: '4px',
+                  lineHeight: '1.2'
+                }}>{stat.value}</div>
+                <div style={{
+                  fontSize: isMobile ? '12px' : '13px',
+                  color: darkMode ? '#94a3b8' : colors.muted,
+                  lineHeight: '1.3'
+                }}>{stat.subtitle}</div>
+              </div>
+            </div>
           ))}
         </div>
+
+        {/* Main Content Area */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: getMainLayoutGrid(),
+          gap: '24px',
+          width: '100%',
+          alignItems: 'flex-start'
+        }}>
+          {/* Left Column - Main Content */}
+          <div style={{ 
+            display: 'flex', 
+            flexDirection: 'column', 
+            gap: '24px',
+            minWidth: 0
+          }}>
+            {/* Assessment Charts Section */}
+            <div style={{ 
+              width: '100%',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '20px'
+            }}>
+              <h2 style={{
+                margin: 0,
+                color: darkMode ? '#e2e8f0' : colors.dark,
+                fontSize: isMobile ? '18px' : '20px',
+                fontWeight: '600'
+              }}>{t('dashboard.assessmentAnalytics')}</h2>
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: getChartsGrid(),
+                gap: '20px',
+                width: '100%'
+              }}>
+                <PieChart 
+                  data={chartData.performanceDistribution}
+                  title={t('dashboard.performanceDistribution')}
+                />
+                <BarChart 
+                  data={chartData.subjectPerformance}
+                  title={t('dashboard.subjectWisePerformance')}
+                />
+                <PieChart 
+                  data={chartData.assessmentTypes}
+                  title={t('dashboard.assessmentTypes')}
+                />
+                <BarChart 
+                  data={chartData.studentProgress}
+                  title={t('dashboard.studentProgressTrend')}
+                  color={colors.secondary}
+                />
+              </div>
+            </div>
+
+            {/* Quick Stats */}
+            <div style={{
+              backgroundColor: darkMode ? '#1e293b' : colors.white,
+              borderRadius: '12px',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+              padding: isMobile ? '20px' : '24px',
+              border: `1px solid ${darkMode ? '#334155' : colors.borderColor}`,
+              width: '100%',
+              boxSizing: 'border-box'
+            }}>
+              <div style={{
+                display: 'flex',
+                flexDirection: isMobile ? 'column' : 'row',
+                justifyContent: 'space-between',
+                alignItems: isMobile ? 'flex-start' : 'center',
+                marginBottom: '20px',
+                gap: isMobile ? '12px' : '0'
+              }}>
+                <h3 style={{
+                  margin: 0,
+                  color: darkMode ? '#e2e8f0' : colors.dark,
+                  fontSize: isMobile ? '16px' : '18px',
+                  fontWeight: '600'
+                }}>{t('dashboard.quickStatistics')}</h3>
+                <span style={{
+                  padding: '6px 12px',
+                  backgroundColor: colors.primaryLight,
+                  color: colors.primary,
+                  borderRadius: '20px',
+                  fontSize: '12px',
+                  fontWeight: '600'
+                }}>{t('dashboard.thisWeek')}</span>
+              </div>
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: getQuickStatsGrid(),
+                gap: '16px',
+                width: '100%'
+              }}>
+                {quickStats.map((stat, index) => (
+                  <div key={index} style={{
+                    textAlign: 'center',
+                    padding: '20px 16px',
+                    backgroundColor: darkMode ? '#334155' : colors.light,
+                    borderRadius: '8px',
+                    border: `1px solid ${darkMode ? '#475569' : colors.borderColor}`,
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    transition: 'all 0.2s ease'
+                  }}
+                  onMouseOver={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+                  }}
+                  onMouseOut={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = 'none';
+                  }}
+                  >
+                    <div style={{
+                      fontSize: isMobile ? '22px' : '24px',
+                      fontWeight: '700',
+                      color: colors.primary,
+                      marginBottom: '8px',
+                      lineHeight: '1.2'
+                    }}>{stat.value}</div>
+                    <div style={{
+                      fontSize: isMobile ? '13px' : '14px',
+                      color: darkMode ? '#e2e8f0' : colors.dark,
+                      marginBottom: '6px',
+                      fontWeight: '500',
+                      lineHeight: '1.3'
+                    }}>{stat.label}</div>
+                    <div style={{
+                      fontSize: '12px',
+                      color: stat.trend === 'up' ? colors.success : colors.danger,
+                      fontWeight: '600'
+                    }}>
+                      {getTrendIcon(stat.trend)} {stat.change}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Latest Assessments */}
+            <div style={{
+              backgroundColor: darkMode ? '#1e293b' : colors.white,
+              borderRadius: '12px',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+              padding: isMobile ? '20px' : '24px',
+              border: `1px solid ${darkMode ? '#334155' : colors.borderColor}`,
+              width: '100%',
+              boxSizing: 'border-box'
+            }}>
+              <div style={{
+                display: 'flex',
+                flexDirection: isMobile ? 'column' : 'row',
+                justifyContent: 'space-between',
+                alignItems: isMobile ? 'flex-start' : 'center',
+                marginBottom: '20px',
+                gap: isMobile ? '12px' : '0'
+              }}>
+                <h3 style={{
+                  margin: 0,
+                  color: darkMode ? '#e2e8f0' : colors.dark,
+                  fontSize: isMobile ? '16px' : '18px',
+                  fontWeight: '600'
+                }}>{t('dashboard.latestAssessments')}</h3>
+                <span style={{
+                  padding: '6px 12px',
+                  backgroundColor: colors.primaryLight,
+                  color: colors.primary,
+                  borderRadius: '20px',
+                  fontSize: '12px',
+                  fontWeight: '600'
+                }}>{t('dashboard.recent')}</span>
+              </div>
+              <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '12px',
+                marginBottom: '20px',
+                width: '100%'
+              }}>
+                {[
+                  { type: `${t('subjects.mathematics')} ${t('assessmentTypes.quizzes')}`, avg: '78%', completion: `45/50 ${t('dashboard.completed')}`, color: colors.primary },
+                  { type: `${t('subjects.physics')} ${t('assessmentTypes.mockTests')}`, avg: '82%', completion: `38/50 ${t('dashboard.completed')}`, color: colors.secondary },
+                  { type: `${t('subjects.chemistry')} ${t('assessmentTypes.assignments')}`, avg: '85%', completion: `42/50 ${t('dashboard.completed')}`, color: colors.info }
+                ].map((assessment, index) => (
+                  <div key={index} style={{
+                    padding: '16px',
+                    backgroundColor: darkMode ? '#334155' : colors.light,
+                    borderRadius: '8px',
+                    border: `1px solid ${darkMode ? '#475569' : colors.borderColor}`,
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    transition: 'all 0.2s ease'
+                  }}
+                  onMouseOver={(e) => {
+                    e.currentTarget.style.transform = 'translateX(4px)';
+                    e.currentTarget.style.borderLeftColor = assessment.color;
+                    e.currentTarget.style.borderLeftWidth = '4px';
+                  }}
+                  onMouseOut={(e) => {
+                    e.currentTarget.style.transform = 'translateX(0)';
+                    e.currentTarget.style.borderLeftColor = darkMode ? '#475569' : colors.borderColor;
+                    e.currentTarget.style.borderLeftWidth = '1px';
+                  }}
+                  >
+                    <div style={{
+                      fontSize: isMobile ? '14px' : '15px',
+                      fontWeight: '600',
+                      color: darkMode ? '#e2e8f0' : colors.dark,
+                      marginBottom: '6px',
+                      lineHeight: '1.3'
+                    }}>{assessment.type}</div>
+                    <div style={{
+                      display: 'flex',
+                      flexDirection: isMobile ? 'column' : 'row',
+                      justifyContent: 'space-between',
+                      alignItems: isMobile ? 'flex-start' : 'center',
+                      gap: isMobile ? '6px' : '0'
+                    }}>
+                      <span style={{
+                        fontSize: '13px',
+                        color: assessment.color,
+                        fontWeight: '600'
+                      }}>{t('dashboard.average')}: {assessment.avg}</span>
+                      <span style={{
+                        fontSize: '13px',
+                        color: darkMode ? '#94a3b8' : colors.muted
+                      }}>{assessment.completion}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <button style={{
+                width: '100%',
+                padding: '14px',
+                backgroundColor: 'transparent',
+                color: colors.primary,
+                border: `1px solid ${colors.primary}`,
+                borderRadius: '8px',
+                fontSize: '14px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease'
+              }}
+              onMouseOver={(e) => {
+                e.target.style.backgroundColor = colors.primaryLight;
+                e.target.style.transform = 'translateY(-1px)';
+              }}
+              onMouseOut={(e) => {
+                e.target.style.backgroundColor = 'transparent';
+                e.target.style.transform = 'translateY(0)';
+              }}
+              >{t('common.viewDetailedResults')}</button>
+            </div>
+          </div>
+
+          {/* Right Column - Sidebar */}
+          <div style={{ 
+            display: 'flex', 
+            flexDirection: 'column', 
+            gap: '24px',
+            width: '100%',
+            minWidth: 0
+          }}>
+            {/* Recent Activities */}
+            <div style={{
+              backgroundColor: darkMode ? '#1e293b' : colors.white,
+              borderRadius: '12px',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+              padding: isMobile ? '20px' : '24px',
+              border: `1px solid ${darkMode ? '#334155' : colors.borderColor}`,
+              width: '100%',
+              boxSizing: 'border-box'
+            }}>
+              <div style={{
+                display: 'flex',
+                flexDirection: isMobile ? 'column' : 'row',
+                justifyContent: 'space-between',
+                alignItems: isMobile ? 'flex-start' : 'center',
+                marginBottom: '20px',
+                gap: isMobile ? '12px' : '0'
+              }}>
+                <h3 style={{
+                  margin: 0,
+                  color: darkMode ? '#e2e8f0' : colors.dark,
+                  fontSize: isMobile ? '16px' : '18px',
+                  fontWeight: '600'
+                }}>{t('dashboard.recentActivities')}</h3>
+                <span style={{
+                  padding: '6px 12px',
+                  backgroundColor: colors.primaryLight,
+                  color: colors.primary,
+                  borderRadius: '20px',
+                  fontSize: '12px',
+                  fontWeight: '600'
+                }}>
+                  {searchTerm ? t('dashboard.filtered', { count: filteredActivities.length }) : t('dashboard.live')}
+                </span>
+              </div>
+              <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '12px',
+                marginBottom: '20px',
+                maxHeight: isMobile ? '300px' : '500px',
+                overflowY: 'auto',
+                width: '100%'
+              }}>
+                {filteredActivities.map(activity => (
+                  <div key={activity.id} style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: '12px',
+                    padding: '16px',
+                    backgroundColor: darkMode ? '#334155' : colors.light,
+                    borderRadius: '8px',
+                    border: `1px solid ${darkMode ? '#475569' : colors.borderColor}`,
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    transition: 'all 0.2s ease'
+                  }}
+                  onMouseOver={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+                  }}
+                  onMouseOut={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = 'none';
+                  }}
+                  >
+                    <div style={{
+                      width: isMobile ? '32px' : '36px',
+                      height: isMobile ? '32px' : '36px',
+                      borderRadius: '8px',
+                      backgroundColor: colors.primaryLight,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: isMobile ? '14px' : '16px',
+                      flexShrink: 0
+                    }}>
+                      {getActivityIcon(activity.type)}
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{
+                        fontSize: isMobile ? '14px' : '15px',
+                        color: darkMode ? '#e2e8f0' : colors.dark,
+                        marginBottom: '6px',
+                        lineHeight: '1.4',
+                        wordWrap: 'break-word'
+                      }}>{activity.message}</div>
+                      <div style={{
+                        display: 'flex',
+                        flexDirection: isMobile ? 'column' : 'row',
+                        alignItems: isMobile ? 'flex-start' : 'center',
+                        gap: isMobile ? '4px' : '12px',
+                        flexWrap: 'wrap'
+                      }}>
+                        <span style={{
+                          fontSize: '13px',
+                          color: darkMode ? '#94a3b8' : colors.muted
+                        }}>{activity.time}</span>
+                        {activity.score && (
+                          <span style={{
+                            fontSize: '13px',
+                            color: colors.primary,
+                            fontWeight: '600'
+                          }}>{t('common.score')}: {activity.score}</span>
+                        )}
+                        {activity.improvement && (
+                          <span style={{
+                            fontSize: '13px',
+                            color: colors.success,
+                            fontWeight: '600'
+                          }}>{activity.improvement}</span>
+                        )}
+                        {activity.priority === 'high' && (
+                          <span style={{
+                            padding: '3px 10px',
+                            backgroundColor: colors.accentLight,
+                            color: colors.accent,
+                            borderRadius: '12px',
+                            fontSize: '11px',
+                            fontWeight: '600'
+                          }}>{t('common.highPriority')}</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+                {filteredActivities.length === 0 && searchTerm && (
+                  <div style={{
+                    textAlign: 'center',
+                    padding: '40px 20px',
+                    color: darkMode ? '#94a3b8' : colors.muted,
+                    width: '100%'
+                  }}>
+                    <p style={{ margin: 0, fontSize: '14px' }}>{t('common.noResults', { term: searchTerm })}</p>
+                  </div>
+                )}
+              </div>
+              <button style={{
+                width: '100%',
+                padding: '14px',
+                backgroundColor: 'transparent',
+                color: colors.primary,
+                border: `1px solid ${colors.primary}`,
+                borderRadius: '8px',
+                fontSize: '14px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease'
+              }}
+              onMouseOver={(e) => {
+                e.target.style.backgroundColor = colors.primaryLight;
+                e.target.style.transform = 'translateY(-1px)';
+              }}
+              onMouseOut={(e) => {
+                e.target.style.backgroundColor = 'transparent';
+                e.target.style.transform = 'translateY(0)';
+              }}
+              >{t('common.viewAllActivities')}</button>
+            </div>
+
+            {/* Communication Overview */}
+            <div style={{
+              backgroundColor: darkMode ? '#1e293b' : colors.white,
+              borderRadius: '12px',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+              padding: isMobile ? '20px' : '24px',
+              border: `1px solid ${darkMode ? '#334155' : colors.borderColor}`,
+              width: '100%',
+              boxSizing: 'border-box'
+            }}>
+              <div style={{
+                display: 'flex',
+                flexDirection: isMobile ? 'column' : 'row',
+                justifyContent: 'space-between',
+                alignItems: isMobile ? 'flex-start' : 'center',
+                marginBottom: '20px',
+                gap: isMobile ? '12px' : '0'
+              }}>
+                <h3 style={{
+                  margin: 0,
+                  color: darkMode ? '#e2e8f0' : colors.dark,
+                  fontSize: isMobile ? '16px' : '18px',
+                  fontWeight: '600'
+                }}>{t('dashboard.communicationOverview')}</h3>
+                <span style={{
+                  padding: '6px 12px',
+                  backgroundColor: colors.accentLight,
+                  color: colors.accent,
+                  borderRadius: '20px',
+                  fontSize: '12px',
+                  fontWeight: '600'
+                }}>{stats.pendingCommunications} {t('common.new')}</span>
+              </div>
+              <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '16px',
+                marginBottom: '20px',
+                width: '100%'
+              }}>
+                {[
+                  { icon: '💬', count: '24', label: t('dashboard.studentMessages'), color: colors.primary },
+                  { icon: '👨‍👩‍👧‍👦', count: '18', label: t('dashboard.parentMessages'), color: colors.secondary },
+                  { icon: '📋', count: '7', label: t('dashboard.meetingRequests'), color: colors.accent }
+                ].map((comm, index) => (
+                  <div key={index} style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '16px',
+                    padding: '16px',
+                    backgroundColor: darkMode ? '#334155' : colors.light,
+                    borderRadius: '8px',
+                    border: `1px solid ${darkMode ? '#475569' : colors.borderColor}`,
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    transition: 'all 0.2s ease'
+                  }}
+                  onMouseOver={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+                  }}
+                  onMouseOut={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = 'none';
+                  }}
+                  >
+                    <div style={{
+                      width: isMobile ? '44px' : '48px',
+                      height: isMobile ? '44px' : '48px',
+                      borderRadius: '10px',
+                      backgroundColor: `${comm.color}15`,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: isMobile ? '18px' : '20px',
+                      flexShrink: 0
+                    }}>{comm.icon}</div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{
+                        fontSize: isMobile ? '18px' : '20px',
+                        fontWeight: '700',
+                        color: comm.color,
+                        marginBottom: '4px',
+                        lineHeight: '1.2'
+                      }}>{comm.count}</div>
+                      <div style={{
+                        fontSize: isMobile ? '12px' : '13px',
+                        color: darkMode ? '#94a3b8' : colors.muted,
+                        lineHeight: '1.3'
+                      }}>{comm.label}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <button style={{
+                width: '100%',
+                padding: '14px',
+                backgroundColor: 'transparent',
+                color: colors.primary,
+                border: `1px solid ${colors.primary}`,
+                borderRadius: '8px',
+                fontSize: '14px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease'
+              }}
+              onMouseOver={(e) => {
+                e.target.style.backgroundColor = colors.primaryLight;
+                e.target.style.transform = 'translateY(-1px)';
+              }}
+              onMouseOut={(e) => {
+                e.target.style.backgroundColor = 'transparent';
+                e.target.style.transform = 'translateY(0)';
+              }}
+              >{t('common.viewAllMessages')}</button>
+            </div>
+          </div>
+        </div>
+
+        {/* Quick Actions */}
+        <div style={{ 
+          marginTop: '32px', 
+          width: '100%',
+          boxSizing: 'border-box'
+        }}>
+          <h3 style={{
+            margin: '0 0 20px 0',
+            color: darkMode ? '#e2e8f0' : colors.dark,
+            fontSize: isMobile ? '18px' : '20px',
+            fontWeight: '600'
+          }}>{t('dashboard.quickActions')}</h3>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(auto-fit, minmax(200px, 1fr))',
+            gap: '16px',
+            width: '100%'
+          }}>
+            {[
+              { icon: '📝', label: t('dashboard.createQuiz'), color: colors.primary },
+              { icon: '📊', label: t('dashboard.viewReports'), color: colors.secondary },
+              { icon: '💬', label: t('dashboard.sendAnnouncement'), color: colors.info },
+              { icon: '👥', label: t('dashboard.markAttendance'), color: colors.accent }
+            ].map((action, index) => (
+              <button key={index} style={{
+                padding: isMobile ? '20px 16px' : '24px 20px',
+                backgroundColor: darkMode ? '#1e293b' : colors.white,
+                border: `2px solid ${action.color}`,
+                borderRadius: '12px',
+                cursor: 'pointer',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '12px',
+                transition: 'all 0.3s ease',
+                width: '100%',
+                boxSizing: 'border-box',
+                minHeight: '120px'
+              }}
+              onMouseOver={(e) => {
+                e.currentTarget.style.transform = 'translateY(-4px)';
+                e.currentTarget.style.boxShadow = `0 8px 25px ${action.color}30`;
+                e.currentTarget.style.backgroundColor = `${action.color}08`;
+              }}
+              onMouseOut={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = 'none';
+                e.currentTarget.style.backgroundColor = darkMode ? '#1e293b' : colors.white;
+              }}
+              >
+                <div style={{
+                  width: isMobile ? '44px' : '52px',
+                  height: isMobile ? '44px' : '52px',
+                  borderRadius: '10px',
+                  backgroundColor: `${action.color}15`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: isMobile ? '20px' : '22px',
+                  transition: 'all 0.3s ease'
+                }}>{action.icon}</div>
+                <span style={{
+                  fontSize: isMobile ? '13px' : '14px',
+                  fontWeight: '600',
+                  color: darkMode ? '#e2e8f0' : colors.dark,
+                  textAlign: 'center',
+                  lineHeight: '1.3'
+                }}>{action.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
+
+      {/* Profile Modal */}
+      {showProfile && (
+        <div
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100vw",
+            height: "100vh",
+            background: "rgba(0,0,0,0.3)",
+            zIndex: 2000,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center"
+          }}
+          onClick={() => setShowProfile(false)}
+        >
+          <div
+            style={{
+              background: darkMode ? "#1e293b" : "#fff",
+              borderRadius: "16px",
+              boxShadow: "0 8px 32px rgba(0,0,0,0.18)",
+              padding: "2rem",
+              minWidth: "320px",
+              maxWidth: "90vw",
+              position: "relative",
+              maxHeight: "90vh",
+              overflowY: "auto",
+              color: darkMode ? "#e2e8f0" : colors.dark
+            }}
+            onClick={e => e.stopPropagation()}
+          >
+            <button
+              style={{
+                position: "absolute",
+                top: 12,
+                right: 12,
+                background: "transparent",
+                border: "none",
+                fontSize: "1.5rem",
+                cursor: "pointer",
+                color: darkMode ? "#e2e8f0" : colors.dark
+              }}
+              onClick={() => setShowProfile(false)}
+              aria-label={t('common.close')}
+            >
+              ×
+            </button>
+
+            <div style={{ textAlign: "center", marginBottom: "1.5rem" }}>
+              <HiOutlineUserCircle style={{
+                width: 80,
+                height: 80,
+                marginBottom: "0.5rem",
+                color: colors.primary
+              }} />
+              <div>
+                <h3 style={{ margin: "0.5rem 0" }}>Teacher</h3>
+                <p style={{ margin: 0, color: darkMode ? "#94a3b8" : "#666" }}>{t('common.role')}</p>
+              </div>
+            </div>
+
+            <div style={{ marginTop: "1rem", lineHeight: "1.6" }}>
+              <p>
+                <strong>{t('profile.email')}:</strong> teacher@novya.com
+              </p>
+              <p>
+                <strong>{t('profile.contact')}:</strong> +1 (555) 123-4567
+              </p>
+              <p>
+                <strong>{t('profile.department')}:</strong> Science & Mathematics
+              </p>
+              <p>
+                <strong>{t('profile.students')}:</strong> {stats.totalStudents} {t('dashboard.activeStudents')}
+              </p>
+            </div>
+
+            <div style={{ display: "flex", gap: "0.5rem", justifyContent: "flex-end", marginTop: "1.5rem" }}>
+              <button
+                onClick={() => setShowProfile(false)}
+                style={{
+                  padding: "0.5rem 1rem",
+                  background: darkMode ? "#334155" : "#f1f5f9",
+                  color: darkMode ? "#e2e8f0" : colors.dark,
+                  border: `1px solid ${darkMode ? "#475569" : "#ddd"}`,
+                  borderRadius: "4px",
+                  cursor: "pointer"
+                }}
+              >
+                {t('profile.close')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
